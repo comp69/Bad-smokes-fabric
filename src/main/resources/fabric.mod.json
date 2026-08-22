@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "badsmokes",
+	"version": "${version}",
+	"name": "bad smokes",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT LICENSE",
+	"icon": "assets/badsmokes/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.badsmokes.BadSmokes"
+		],
+		"client": [
+			"com.badsmokes.client.BadSmokesClient"
+		]
+	},
+	"mixins": [
+		"badsmokes.mixins.json",
+		{
+			"config": "badsmokes.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

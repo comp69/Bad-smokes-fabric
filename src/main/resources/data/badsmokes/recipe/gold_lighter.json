@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GLG",
+    " G "
+  ],
+  "key": {
+    "G": { "item": "minecraft:gold_ingot" },
+    "L": { "item": "cigarettemod:lighter" }
+  },
+  "result": {
+    "item": "cigarettemod:gold_lighter",
+    "count": 1
+  }
+}

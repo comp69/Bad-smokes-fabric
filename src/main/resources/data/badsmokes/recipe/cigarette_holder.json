@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  G",
+    " S ",
+    "N  "
+  ],
+  "key": {
+    "G": { "item": "minecraft:gold_nugget" },
+    "S": { "item": "minecraft:stick" },
+    "N": { "item": "minecraft:iron_nugget" }
+  },
+  "result": {
+    "item": "cigarettemod:cigarette_holder",
+    "count": 1
+  }
+}

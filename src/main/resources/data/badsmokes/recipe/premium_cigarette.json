@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "cigarettemod:cigarette" },
+    { "item": "cigarettemod:dried_tobacco" },
+    { "item": "minecraft:glowstone_dust" }
+  ],
+  "result": {
+    "item": "cigarettemod:premium_cigarette",
+    "count": 1
+  }
+}

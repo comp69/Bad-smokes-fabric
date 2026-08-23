@@ -3,14 +3,16 @@
 	"id": "badsmokes",
 	"version": "${version}",
 	"name": "bad smokes",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "A mod that adds a full system to be able to smoke cigaretts and cigars in game",
 	"authors": [
-		"Me!"
+		"Comp"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
+        "homepage": "https://modrinth.com/user/compfr",
+        "sources": "https://https://modrinth.com/mod/bad-smokes",
+        "comp-modrinth": "https://modrinth.com/user/compfr",
+        "comp-youtube": "https://www.youtube.com/@comp69"
+    },
 	"license": "MIT LICENSE",
 	"icon": "assets/badsmokes/icon.png",
 	"environment": "*",

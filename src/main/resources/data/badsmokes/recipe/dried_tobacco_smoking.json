@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "cigarettemod:tobacco_leaf"
+  },
+  "result": "cigarettemod:dried_tobacco",
+  "experience": 0.1,
+  "cookingtime": 50
+}

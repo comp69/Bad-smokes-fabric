@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "cigarettemod:cigar" },
+    { "item": "cigarettemod:cigar_wrapper" },
+    { "item": "cigarettemod:dried_tobacco" },
+    { "item": "minecraft:gold_nugget" }
+  ],
+  "result": {
+    "item": "cigarettemod:cuban_cigar",
+    "count": 1
+  }
+}

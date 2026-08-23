@@ -7,10 +7,10 @@
   ],
   "key": {
     "G": { "item": "minecraft:gold_ingot" },
-    "L": { "item": "cigarettemod:lighter" }
+    "L": { "item": "badsmokes:lighter" }
   },
   "result": {
-    "item": "cigarettemod:gold_lighter",
+    "item": "badsmokes:gold_lighter",
     "count": 1
   }
 }

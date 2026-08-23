@@ -7,14 +7,14 @@
   ],
   "key": {
     "W": {
-      "item": "cigarettemod:cigar_wrapper"
+      "item": "badsmokes:cigar_wrapper"
     },
     "T": {
-      "item": "cigarettemod:dried_tobacco"
+      "item": "badsmokes:dried_tobacco"
     }
   },
   "result": {
-    "item": "cigarettemod:cigar",
+    "item": "badsmokes:cigar",
     "count": 2
   }
 }

@@ -1,11 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    { "item": "cigarettemod:tobacco_leaf" },
-    { "item": "cigarettemod:tobacco_leaf" }
+    { "item": "badsmokes:tobacco_leaf" },
+    { "item": "badsmokes:tobacco_leaf" }
   ],
   "result": {
-    "item": "cigarettemod:cigar_wrapper",
+    "item": "badsmokes:cigar_wrapper",
     "count": 1
   }
 }

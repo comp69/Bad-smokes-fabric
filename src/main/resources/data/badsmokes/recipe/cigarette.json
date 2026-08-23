@@ -7,17 +7,17 @@
   ],
   "key": {
     "P": {
-      "item": "cigarettemod:rolling_paper"
+      "item": "badsmokes:rolling_paper"
     },
     "T": {
-      "item": "cigarettemod:dried_tobacco"
+      "item": "badsmokes:dried_tobacco"
     },
     "F": {
-      "item": "cigarettemod:filter"
+      "item": "badsmokes:filter"
     }
   },
   "result": {
-    "item": "cigarettemod:cigarette",
+    "item": "badsmokes:cigarette",
     "count": 4
   }
 }

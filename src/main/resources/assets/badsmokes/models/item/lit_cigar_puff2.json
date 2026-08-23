@@ -1,7 +1,7 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "cigarettemod:item/lit_cigar_puff2"
+    "layer0": "badsmokes:item/lit_cigar_puff2"
   },
   "display": {
     "firstperson_righthand": {

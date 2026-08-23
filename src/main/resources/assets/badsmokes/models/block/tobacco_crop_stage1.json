@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/crop",
   "textures": {
-    "crop": "cigarettemod:block/tobacco_crop_stage1"
+    "crop": "badsmokes:block/tobacco_crop_stage1"
   }
 }

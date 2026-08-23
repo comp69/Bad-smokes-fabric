@@ -6,12 +6,12 @@
     "FFF"
   ],
   "key": {
-    "P": { "item": "cigarettemod:rolling_paper" },
-    "T": { "item": "cigarettemod:dried_tobacco" },
-    "F": { "item": "cigarettemod:filter" }
+    "P": { "item": "badsmokes:rolling_paper" },
+    "T": { "item": "badsmokes:dried_tobacco" },
+    "F": { "item": "badsmokes:filter" }
   },
   "result": {
-    "item": "cigarettemod:cigarette_pack",
+    "item": "badsmokes:cigarette_pack",
     "count": 1
   }
 }

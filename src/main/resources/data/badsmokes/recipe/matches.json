@@ -5,7 +5,7 @@
     { "item": "minecraft:gunpowder" }
   ],
   "result": {
-    "item": "cigarettemod:matches",
+    "item": "badsmokes:matches",
     "count": 4
   }
 }

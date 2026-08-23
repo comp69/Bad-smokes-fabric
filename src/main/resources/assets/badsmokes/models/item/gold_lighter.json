@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "cigarettemod:item/gold_lighter"
+    "layer0": "badsmokes:item/gold_lighter"
   }
 }

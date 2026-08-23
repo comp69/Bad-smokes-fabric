@@ -9,18 +9,18 @@
           "children": [
             {
               "type": "minecraft:item",
-              "name": "cigarettemod:tobacco_leaf",
+              "name": "badsmokes:tobacco_leaf",
               "conditions": [
                 {
                   "condition": "minecraft:block_state_property",
-                  "block": "cigarettemod:tobacco_crop",
+                  "block": "badsmokes:tobacco_crop",
                   "properties": { "age": "7" }
                 }
               ]
             },
             {
               "type": "minecraft:item",
-              "name": "cigarettemod:tobacco_seeds"
+              "name": "badsmokes:tobacco_seeds"
             }
           ]
         }
@@ -31,7 +31,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "cigarettemod:tobacco_seeds",
+          "name": "badsmokes:tobacco_seeds",
           "functions": [
             {
               "function": "minecraft:apply_bonus",
@@ -47,7 +47,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "cigarettemod:tobacco_leaf",
+          "name": "badsmokes:tobacco_leaf",
           "functions": [
             {
               "function": "minecraft:apply_bonus",
@@ -61,7 +61,7 @@
       "conditions": [
         {
           "condition": "minecraft:block_state_property",
-          "block": "cigarettemod:tobacco_crop",
+          "block": "badsmokes:tobacco_crop",
           "properties": { "age": "7" }
         }
       ]

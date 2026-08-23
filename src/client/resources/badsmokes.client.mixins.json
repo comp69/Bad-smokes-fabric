@@ -1,14 +1,15 @@
 {
-	"required": true,
-	"package": "com.badsmokes.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-		"ExampleClientMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.badsmokes.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PlayerRenderStateSmokingMixin",
+    "PlayerRendererUpdateStateMixin",
+    "PlayerModelSmokeMixin",
+    "ItemInHandRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
 }

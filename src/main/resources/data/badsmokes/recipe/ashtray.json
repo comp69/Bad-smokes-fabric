@@ -8,7 +8,7 @@
     "B": { "item": "minecraft:brick" }
   },
   "result": {
-    "item": "cigarettemod:ashtray",
+    "item": "badsmokes:ashtray",
     "count": 1
   }
 }

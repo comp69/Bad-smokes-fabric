@@ -208,12 +208,16 @@ public class GuideScreen extends Screen {
         drawDisc(g, cx, cy, r - 2, done ? 0xFF241B10 : 0xFF1A1612);  // inner well
         drawRing(g, cx, cy, r, 1, done ? accent : front ? 0xFF7A5525 : C_FRAME);
 
-        // Item artwork, straight from the texture atlas path
+        // Item artwork, straight from the texture atlas path.
+        // NOTE: always sample the real 16x16 texture region — never inflate
+        // the source uWidth/vHeight past the texture's actual size, or the
+        // sampler wraps and tiles the art (that was the 2x2 duplication bug
+        // on the big detail emblem). Destination scaling is done via the
+        // pose stack instead.
         int size = big ? 32 : 16;
         Identifier tex = itemTexture(item);
         if (tex != null) {
-            g.blit(RenderPipelines.GUI_TEXTURED, tex,
-                    cx - size / 2, cy - size / 2, 0, 0, size, size, 16, 16);
+            blitItemIcon(g, tex, cx, cy, size);
         }
 
         if (locked) drawDisc(g, cx, cy, r - 2, 0xC00A0806);   // darken unknown steps
@@ -222,6 +226,27 @@ public class GuideScreen extends Screen {
             drawDisc(g, bx, by, 4, 0xFF14100C);
             drawDisc(g, bx, by, 3, C_GREEN);
         }
+    }
+
+    /**
+     * Draws a 16x16 item texture centered at (cx, cy), scaled up to
+     * `size` pixels via the pose stack. The source sample is always the
+     * texture's true 16x16 bounds, so nothing gets wrapped/tiled — only
+     * the destination quad grows.
+     */
+    private void blitItemIcon(GuiGraphicsExtractor g, Identifier tex, int cx, int cy, int size) {
+        if (size == 16) {
+            // Fast path: no scaling needed.
+            g.blit(RenderPipelines.GUI_TEXTURED, tex,
+                    cx - 8, cy - 8, 0, 0, 16, 16, 16, 16);
+            return;
+        }
+        float scale = size / 16f;
+        g.pose().pushMatrix();
+        g.pose().translate(cx - size / 2f, cy - size / 2f);
+        g.pose().scale(scale, scale);
+        g.blit(RenderPipelines.GUI_TEXTURED, tex, 0, 0, 0, 0, 16, 16, 16, 16);
+        g.pose().popMatrix();
     }
 
     /** assets/<ns>/textures/item/<path>.png — works for mod AND vanilla items. */

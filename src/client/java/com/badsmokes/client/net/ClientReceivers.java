@@ -4,17 +4,20 @@ import com.badsmokes.client.anim.SmokingAnimState;
 import com.badsmokes.net.ModPackets;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Handles all clientbound payloads.
  * - Action gestures: arm poses play on the acting player AND observers
  * - Puffs: smoking cycle kickoff
+ * - Exhales: smoke cloud for OTHER players (== 1.16.5 ExhaleParticlePacket)
  * - Tutorial: progress + unlock toasts
  */
 public class ClientReceivers {
 
     public static void register() {
-        // ── Action gestures ────────────────────────────────────────────────────
+        // ── Action gestures ───────────────────────────────────────────────────
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.ActionAnimPayload.TYPE,
                 (payload, context) -> {
                     SmokingAnimState.Action[] actions = SmokingAnimState.Action.values();
@@ -32,6 +35,35 @@ public class ClientReceivers {
                     // Animation is driven by components; packet just ensures the
                     // animation exists in the map for observers
                     SmokingAnimState.getOrCreate(payload.playerId());
+                });
+
+        // ── Exhale burst for remote players (1.16.5 ExhaleParticlePacket) ─────
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.ExhalePuffPayload.TYPE,
+                (payload, context) -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    if (mc.level == null) return;
+
+                    // 1.16.5: "Don't spawn for local player (they have their own handler)"
+                    if (mc.player != null && mc.player.getUUID().equals(payload.playerId())) {
+                        return;
+                    }
+
+                    Vec3 look = new Vec3(payload.lookX(), payload.lookY(), payload.lookZ());
+                    int count = payload.cigar() ? 15 : 10;
+
+                    // Type 0 = normal exhale (exact 1.16.5 values)
+                    for (int i = 0; i < count; i++) {
+                        double spread = payload.cigar() ? 0.12 : 0.08;
+                        double vx = look.x * 0.08 + (Math.random() - 0.5) * spread;
+                        double vy = look.y * 0.08 + Math.random() * 0.03;
+                        double vz = look.z * 0.08 + (Math.random() - 0.5) * spread;
+                        mc.level.addParticle(
+                                payload.cigar() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE,
+                                payload.x() + (Math.random() - 0.5) * 0.1,
+                                payload.y() + (Math.random() - 0.5) * 0.05,
+                                payload.z() + (Math.random() - 0.5) * 0.1,
+                                vx, vy, vz);
+                    }
                 });
 
         // ── Tutorial unlock + sync ────────────────────────────────────────────

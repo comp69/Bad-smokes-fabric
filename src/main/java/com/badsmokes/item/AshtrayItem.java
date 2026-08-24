@@ -14,11 +14,17 @@ import net.minecraft.world.level.Level;
  *
  * The item is NOT deleted here — it gets a StubTimer and the grinding
  * animation plays out with the cigarette still in hand. SmokingTickHandler
- * destroys it when the timer reaches zero.
+ * destroys it (and plays the hiss) when the timer reaches zero.
+ *
+ * NOTE: 1.16.5 removed the item instantly on click, but it also had no
+ * grinding gesture. Since this port keeps the gesture, deleting instantly
+ * made the cigarette vanish the moment the animation STARTED. Deferring
+ * destruction to the end of the gesture is what you actually want and is
+ * what the pre-port Fabric code did — restored here.
  */
 public class AshtrayItem extends Item {
 
-    /** Must match the ASHTRAY action length (ticks). */
+    /** Must match the ASHTRAY action length (ticks) in SmokingAnimState. */
     public static final int STUB_TICKS = 32;
 
     public AshtrayItem(Properties properties) {
@@ -37,6 +43,7 @@ public class AshtrayItem extends Item {
         if (!(offhand.getItem() instanceof LitSmokeItem smoke)) {
             return InteractionResult.PASS;
         }
+        // Already being stubbed out — don't restart the grind
         if (offhand.getOrDefault(ModComponents.STUB_TICKS, 0) > 0) {
             return InteractionResult.FAIL;
         }
@@ -44,6 +51,8 @@ public class AshtrayItem extends Item {
         ModPackets.sendAction(player, hand, ModPackets.Action.ASHTRAY, smoke.isCigar());
 
         if (!level.isClientSide()) {
+            // Stop the smoking cycle, then let the grind play out. The item
+            // stays visible in hand for the whole animation.
             offhand.set(ModComponents.IS_SMOKING, false);
             offhand.set(ModComponents.SMOKE_TICKS, 0);
             offhand.set(ModComponents.STUB_TICKS, STUB_TICKS);

@@ -7,7 +7,8 @@
     "PlayerRenderStateSmokingMixin",
     "PlayerRendererUpdateStateMixin",
     "PlayerModelSmokeMixin",
-    "ItemInHandRendererMixin"
+    "ItemInHandRendererMixin",
+    "ItemInHandLayerSmokeMixin"
   ],
   "injectors": {
     "defaultRequire": 0

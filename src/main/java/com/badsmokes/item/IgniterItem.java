@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -14,9 +15,24 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Lighters and matches share lighting logic but differ in flavour:
- *   LIGHTER / GOLD  — reusable, costs durability (more for cigars)
- *   MATCHES         — single use, can fail, gesture differs
+ * Lighters and matches share lighting logic but differ in flavour.
+ * Behavior is a 1:1 port of the 1.16.5 LighterItem / MatchesItem:
+ *
+ *   LIGHTER / GOLD (reusable, durability cost depends on what you light):
+ *     cigarette / premium ........ 1 durability
+ *     cigar ...................... 2 durability
+ *     cuban ...................... 3 durability
+ *     empty flick: FLINTANDSTEEL_USE 0.6/1.2 + FLAME x1
+ *     light      : FLINTANDSTEEL_USE 0.7/1.0 + FLAME x3 + SMOKE x2
+ *
+ *   MATCHES (single use):
+ *     empty flick: 30% fizzle (WOOL_BREAK 0.3/1.5, consume, FAIL)
+ *                  else FLINTANDSTEEL_USE 0.5/1.2 + FLAME x1, consume
+ *     light      : 20% fizzle (same)
+ *                  else consume, FLINTANDSTEEL_USE 0.6/1.1 + FLAME x2
+ *
+ * The fresh lit stack always goes into the off hand if the stub emptied it,
+ * otherwise into the inventory (or dropped) — exactly like 1.16.5.
  */
 public class IgniterItem extends Item {
 
@@ -31,6 +47,7 @@ public class IgniterItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        // 1.16.5: lighter in main hand only
         if (hand != InteractionHand.MAIN_HAND) {
             return InteractionResult.PASS;
         }
@@ -39,42 +56,55 @@ public class IgniterItem extends Item {
         ItemStack off  = player.getOffhandItem();
 
         LitSmokeItem lit = ModItems.litFor(off.getItem());
-        boolean cigar = lit != null && lit.isCigar();
 
-        // Play the gesture on both sides for instant feedback
+        // Gesture (fabric-port extra, cosmetic only)
         ModPackets.sendAction(player, hand,
                 type == Type.MATCHES
                         ? ModPackets.Action.MATCHES
                         : ModPackets.Action.LIGHTER,
-                cigar);
+                lit != null && lit.isCigar());
 
         if (lit == null) {
-            // Nothing to light — just flick/spark
+            // Just flick the lighter / strike a match (visual/audio only)
             if (!level.isClientSide()) {
-                level.playSound(null, player.blockPosition(),
-                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS,
-                        0.55f, 1.15f);
-                Vec3 pos = player.position().add(player.getLookAngle().scale(0.5)).add(0, 1.2, 0);
-                ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
-                        pos.x, pos.y, pos.z, 1, 0, 0.02, 0, 0.01);
-                if (type == Type.MATCHES && player.getRandom().nextFloat() < 0.25f) {
+                if (type == Type.MATCHES) {
+                    // 1.16.5: 30% chance to fail
+                    if (player.getRandom().nextFloat() < 0.3f) {
+                        level.playSound(null, player.blockPosition(),
+                                SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.3f, 1.5f);
+                        main.shrink(1);
+                        return InteractionResult.FAIL;
+                    }
+                    level.playSound(null, player.blockPosition(),
+                            SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.5f, 1.2f);
+                    Vec3 pos = player.position()
+                            .add(player.getLookAngle().scale(0.5)).add(0, 1.2, 0);
+                    ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
+                            pos.x, pos.y, pos.z, 1, 0, 0.01, 0, 0.005);
                     main.shrink(1);
+                } else {
+                    level.playSound(null, player.blockPosition(),
+                            SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.6f, 1.2f);
+                    Vec3 pos = player.position()
+                            .add(player.getLookAngle().scale(0.5)).add(0, 1.2, 0);
+                    ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
+                            pos.x, pos.y, pos.z, 1, 0, 0.02, 0, 0.01);
                 }
             }
             return InteractionResult.SUCCESS;
         }
 
-        // Matches can fail to light — the flame goes out before it catches
+        // 1.16.5: 20% chance for a match to fail while lighting
         if (type == Type.MATCHES && !level.isClientSide()
-                && player.getRandom().nextFloat() < 0.20f) {
-            main.shrink(1);
+                && player.getRandom().nextFloat() < 0.2f) {
             level.playSound(null, player.blockPosition(),
                     SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.3f, 1.5f);
+            main.shrink(1);
             return InteractionResult.FAIL;
         }
 
         if (!level.isClientSide()) {
-            // Replace the unlit item with its lit twin
+            // Light the item
             ItemStack litStack = ModItems.newLit(lit);
             off.shrink(1);
             if (off.isEmpty()) {
@@ -87,19 +117,36 @@ public class IgniterItem extends Item {
             if (type == Type.MATCHES) {
                 main.shrink(1);
             } else {
-                int cost = lit.isCigar() ? (type == Type.GOLD ? 2 : 3) : 1;
-                main.hurtAndBreak(cost, player,
-                        net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+                int durabilityUse = durabilityCost(off, lit);
+                main.hurtAndBreak(durabilityUse, player, EquipmentSlot.MAINHAND);
             }
 
-            level.playSound(null, player.blockPosition(),
-                    SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.7f, 1.0f);
-
-            Vec3 pos = player.position().add(player.getLookAngle().scale(0.4)).add(0, 1.1, 0);
-            ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
-                    pos.x, pos.y, pos.z, 2, 0.04, 0.04, 0.04, 0.01);
+            if (type == Type.MATCHES) {
+                level.playSound(null, player.blockPosition(),
+                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.6f, 1.1f);
+                Vec3 pos = player.position()
+                        .add(player.getLookAngle().scale(0.4)).add(0, 1.1, 0);
+                ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
+                        pos.x, pos.y, pos.z, 2, 0.03, 0.03, 0.03, 0.01);
+            } else {
+                level.playSound(null, player.blockPosition(),
+                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.7f, 1.0f);
+                Vec3 pos = player.position()
+                        .add(player.getLookAngle().scale(0.4)).add(0, 1.1, 0);
+                ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
+                        pos.x, pos.y, pos.z, 3, 0.05, 0.05, 0.05, 0.01);
+                ((ServerLevel) level).sendParticles(ParticleTypes.SMOKE,
+                        pos.x, pos.y + 0.1, pos.z, 2, 0.03, 0.05, 0.03, 0.005);
+            }
         }
 
         return InteractionResult.SUCCESS;
+    }
+
+    /** 1.16.5 LighterItem durability cost: cig 1 / premium 1 / cigar 2 / cuban 3. */
+    private int durabilityCost(ItemStack offhandBeforeShrink, LitSmokeItem lit) {
+        if (offhandBeforeShrink.is(ModItems.CUBAN_CIGAR)) return 3;
+        if (lit.isCigar()) return 2;
+        return 1;
     }
 }

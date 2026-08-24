@@ -15,119 +15,197 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * First-person smoking + gestures — a 1:1 port of the Forge 1.16.5 feel.
+ * First-person smoking view — a 1:1 port of the 1.16.5 CigaretteMod
+ * client/SmokingFirstPersonRenderer.java.
  *
- *   Smoking cycle: anticipation dip -> rise with overshoot -> wrist lag ->
- *                  breathing bob, micro-tremor, mouse-inertia sway.
- *   Gestures: lighter flick / match strike / pack tap / ashtray grind /
- *             holder load / holder smoke — same curves as Forge's
- *             ActionFirstPersonRenderer, both hands moving together.
+ * 1.16.5 canceled RenderHandEvent and re-rendered the arm + item on ONE
+ * shared transform, so hand and cigarette moved welded together:
  *
- * We inject one shared transform at the head of vanilla's renderArmWithItem
- * and let vanilla draw the arm and item afterwards. One transform = welded
- * together, nothing to learn from Mojang's item/skin pipeline.
+ *   MOVE_X    = -0.30   (inward toward screen centre)
+ *   MOVE_Y    =  0.42   (up toward the lips)
+ *   MOVE_Z    =  0.24   (closer to the camera)
+ *   PITCH_DEG = -34     (tilt the whole hand up)
+ *   ROLL_DEG  =  16     (roll the wrist inward)
+ *
+ *   e     = smoothstep(lerped armProgress)
+ *   dx/dy/dz = MOVE_* * e (MOVE_X and ROLL mirrored by hand side)
+ *   INHALE: extraZ =  0.012 * sin(phaseTimer * 0.40)
+ *   HOLD:   extraY =  0.004 * sin(phaseTimer * 0.20)
+ *   EXHALE: extraZ = -0.05 * k,  extraY = -0.02 * k,  k = phaseTimer / 20
+ *
+ * CRITICAL: WHERE the transform goes. The 26.x submit pipeline is
+ * DEFERRED — renderItem() snapshots the pose matrix at submit time, so:
+ *   - HEAD    : stack is still at view origin -> arm flew off-screen
+ *   - TAIL    : the item/arm were already submitted -> does literally zero
+ * The only correct moment is INSIDE the method, right after vanilla
+ * positions the hand via applyItemArmTransform (bob + equip) and BEFORE
+ * renderItem() snapshots the pose. That is what the INVOKE injections
+ * below do: our shared offset lands directly on top of the hand base
+ * transform, composing exactly like 1.16.5's RenderHandEvent patch — one
+ * motion carries the whole hand, arm and cigarette welded together.
+ *
+ * The transform is active whenever armProgress > 0.02 — including
+ * LOWERING — so the arm glides back down instead of snapping.
  */
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererMixin {
 
-    // Smoking-cycle constants (Forge parity)
-    private static final float MOVE_X = -0.52f;
-    private static final float MOVE_Y =  0.42f;
-    private static final float MOVE_Z =  0.24f;
+    // ── 1.16.5 SmokingFirstPersonRenderer constants (26.1.2 tuned) ────────
+    // ── HEIGHT DIAL ────────────────────────────────────────────────────────
+    // History on your setup: 0.42 = too low, 0.60 = too high, 0.51 = still
+    // rendering up around the top of the head. Dropped to 0.34 so the smoke
+    // sits at mouth height instead of over the scalp.
+    //   want it LOWER  -> subtract 0.02 at a time
+    //   want it HIGHER -> add 0.02 at a time
+    // Nothing else needs touching; this is the only vertical control.
+    private static final float MOVE_X    = -0.30f;
+    private static final float MOVE_Y    =  0.34f;
+    private static final float MOVE_Z    =  0.24f;
     private static final float PITCH_DEG = -34f;
-    private static final float ROLL_DEG  =   6f;
+    private static final float ROLL_DEG  =  16f;
 
-    private static final float ANTICIPATION = 0.06f;
-    private static final float OVERSHOOT    = 0.05f;
-    private static final float WRIST_LAG    = 0.14f;
-    private static final float TREMOR       = 0.0022f;
-    private static final float SWAY_GAIN    = 0.035f;
+    // ── FIRST-PERSON ITEM ANGLE DIALS ──────────────────────────────────────
+    // These are applied as a TRUE screen-plane spin (see badsmokes$apply:
+    // they run BEFORE the pitch tilt). Previously the extra roll was applied
+    // after the -34 pitch, so a 90 turn only *looked* like 45 — that is why
+    // the cigar came out diagonal "/" instead of flat. Now the number means
+    // what it says:
+    //     0 = leave as the item model draws it ("|" upright)
+    //    90 = quarter turn ("---" flat)
+    //    45 = diagonal "/"
+    //   +180 flips end-for-end
+    //
+    // CIGARS: you asked for upright "|", which is the model's own angle.
+    private static final float CIGAR_FP_EXTRA_ROLL_DEG  = 0f;
+    // CIGARETTE HOLDER: was standing upright "|"; a quarter turn lays it
+    // across the mouth like a cigarette.
+    private static final float HOLDER_FP_EXTRA_ROLL_DEG = 90f;
 
-    // Inertia sway state (first person only)
-    private float swayX, swayY, lastYaw, lastPitch;
-    private boolean swayInit = false;
+    /** INVOKE point shared by both method names (26.1.2 render* / 26.2 submit*). */
+    private static final String BADSMOKES$ARM_TRANSFORM =
+            "Lnet/minecraft/client/renderer/ItemInHandRenderer;applyItemArmTransform"
+            + "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V";
 
-    @Inject(method = "renderArmWithItem", at = @At("HEAD"), require = 0)
-    private void badsmokes$fp(AbstractClientPlayer player,
-                              float swingAmount, float equipAmount, InteractionHand hand,
-                              float pitch, ItemStack stack, float popTime,
-                              PoseStack poseStack, SubmitNodeCollector collector, int light,
-                              CallbackInfo ci) {
+    /** One-time diagnostics so a silently-unbound hook is obvious in the log. */
+    private static boolean badsmokes$loggedRender = false;
+    private static boolean badsmokes$loggedSubmit = false;
 
+    @Inject(method = "renderArmWithItem",
+            at = @At(value = "INVOKE", target = BADSMOKES$ARM_TRANSFORM,
+                    shift = At.Shift.AFTER),
+            require = 0)
+    private void badsmokes$fpRender(AbstractClientPlayer player,
+                                    float partialTicks, float pitch, InteractionHand hand,
+                                    float swingProgress, ItemStack stack, float equipProgress,
+                                    PoseStack poseStack, SubmitNodeCollector collector, int light,
+                                    CallbackInfo ci) {
+        if (!badsmokes$loggedRender) {
+            badsmokes$loggedRender = true;
+            com.badsmokes.BadSmokes.LOGGER.info(
+                    "[Bad Smokes] first-person pose hook ACTIVE (renderArmWithItem, after applyItemArmTransform)");
+        }
+        badsmokes$apply(player, hand, poseStack);
+    }
+
+    @Inject(method = "submitArmWithItem",
+            at = @At(value = "INVOKE", target = BADSMOKES$ARM_TRANSFORM,
+                    shift = At.Shift.AFTER),
+            require = 0)
+    private void badsmokes$fpSubmit(AbstractClientPlayer player,
+                                    float partialTicks, float pitch, InteractionHand hand,
+                                    float swingProgress, ItemStack stack, float equipProgress,
+                                    PoseStack poseStack, SubmitNodeCollector collector, int light,
+                                    CallbackInfo ci) {
+        if (!badsmokes$loggedSubmit) {
+            badsmokes$loggedSubmit = true;
+            com.badsmokes.BadSmokes.LOGGER.info(
+                    "[Bad Smokes] first-person pose hook ACTIVE (submitArmWithItem, after applyItemArmTransform)");
+        }
+        badsmokes$apply(player, hand, poseStack);
+    }
+
+    private void badsmokes$apply(AbstractClientPlayer player, InteractionHand hand,
+                                 PoseStack poseStack) {
         SmokingAnimState.Data d = SmokingAnimState.get(player.getUUID());
         if (d == null) return;
 
-        boolean smoking = com.badsmokes.item.LitSmokeItem.isSmoking(stack);
-        if (!smoking && d.action == SmokingAnimState.Action.NONE) return;
+        Minecraft mc = Minecraft.getInstance();
+        float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 
-        float pt = Minecraft.getInstance().getDeltaTracker()
-                .getGameTimeDeltaPartialTick(false);
-
-        boolean left = hand == InteractionHand.OFF_HAND
+        // Model-space left/right of the hand currently being rendered
+        boolean renderingLeft = hand == InteractionHand.OFF_HAND
                 ? player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT
                 : player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT;
-        float f = left ? -1f : 1f;
-        float age = player.tickCount + pt;
+        float f = renderingLeft ? -1f : 1f;
 
-        // ── Smoking cycle transform (Forge parity) ────────────────────────────
-        if (smoking) {
-            float raw = clamp01(SmokingAnimState.armProgress(d, pt));
-
-            float e = raw * raw * (3f - 2f * raw);
-            float antic = -ANTICIPATION * sin01(raw / 0.22f) * (1f - raw);
-            float over  = OVERSHOOT * sin01(raw < 0.6f ? 0f : (raw - 0.6f) / 0.4f);
-            float ePos = clamp(e + antic + over, -0.12f, 1.14f);
-            float eRot = clamp(e - WRIST_LAG * (1f - e) * e * 4f, 0f, 1f);
-
-            // inertia sway from mouse movement
-            float yaw = player.getYRot(), pit = player.getXRot();
-            if (!swayInit) { lastYaw = yaw; lastPitch = pit; swayInit = true; }
-            float dYaw = wrapDeg(yaw - lastYaw);
-            float dPit = pit - lastPitch;
-            lastYaw = yaw; lastPitch = pit;
-            swayX += (clamp(-dYaw * SWAY_GAIN, -0.09f, 0.09f) - swayX) * 0.18f;
-            swayY += (clamp(-dPit * SWAY_GAIN, -0.09f, 0.09f) - swayY) * 0.18f;
-
-            float breath = sin(age * 0.09f) * 0.010f * e;
-            float trX = sin(age * 0.83f) * TREMOR * e;
-            float trY = cos(age * 0.67f) * TREMOR * e;
-
-            float eZ = 0f, eY = 0f, eP = 0f;
-            switch (d.phase) {
-                case SmokingAnimState.PHASE_INHALE -> {
-                    eZ = 0.016f * sin(d.phaseTick * 0.40f);
-                    eP = -2.5f * sin(d.phaseTick * 0.30f);
-                }
-                case SmokingAnimState.PHASE_HOLD ->
-                        eY = 0.005f * sin(d.phaseTick * 0.20f);
-                case SmokingAnimState.PHASE_EXHALE -> {
-                    float k = d.phaseTick / 20f;
-                    float ease = k * k * (3f - 2f * k);
-                    eZ = -0.06f * ease;
-                    eY = -0.03f * ease;
-                    eP = 5f * ease;
-                }
+        // ── Smoking cycle transform (1.16.5 exact) ──────────────────────────
+        float raw = SmokingAnimState.armProgress(d, pt);
+        if (!d.lastStack.isEmpty() && raw > 0.02f) {
+            // Only hijack the hand that actually holds the animated stack,
+            // resolved by item type exactly like the 1.16.5 renderer:
+            ItemStack off  = player.getOffhandItem();
+            ItemStack main = player.getMainHandItem();
+            boolean inOffhand;
+            if (!off.isEmpty() && off.getItem() == d.lastStack.getItem()) {
+                inOffhand = true;
+            } else if (!main.isEmpty() && main.getItem() == d.lastStack.getItem()) {
+                inOffhand = false;
+            } else {
+                inOffhand = hand == InteractionHand.OFF_HAND; // fell out: still finish the glide
             }
 
-            float dx = MOVE_X * f * ePos + swayX * e + trX;
-            float dy = MOVE_Y * ePos + eY + breath + trY + swayY * e;
-            float dz = MOVE_Z * ePos + eZ;
-            float rotP = PITCH_DEG * eRot + eP + sin(age * 0.11f) * 0.8f * e;
-            float rotR = ROLL_DEG * f * eRot + 3.5f * over * f;
+            if ((hand == InteractionHand.OFF_HAND) == inOffhand) {
+                float t = raw;
+                final float e = t * t * (3f - 2f * t);
 
-            poseStack.translate(dx, dy, dz);
-            poseStack.mulPose(Axis.XP.rotationDegrees(rotP));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(rotR));
-            return;
+                // Small per-phase flourishes, applied to the whole hand
+                float extraZ = 0f, extraY = 0f;
+                switch (d.phase) {
+                    case SmokingAnimState.PHASE_INHALE -> extraZ =
+                            0.012f * (float) Math.sin(d.phaseTimer * 0.40f);
+                    case SmokingAnimState.PHASE_HOLD -> extraY =
+                            0.004f * (float) Math.sin(d.phaseTimer * 0.20f);
+                    case SmokingAnimState.PHASE_EXHALE -> {
+                        float k = d.phaseTimer / 20f;
+                        extraZ = -0.05f * k;
+                        extraY = -0.02f * k;
+                    }
+                    default -> { }
+                }
+
+                final float dx = MOVE_X * f * e;
+                final float dy = MOVE_Y * e + extraY;
+                final float dz = MOVE_Z * e + extraZ;
+                final float rotPitch = PITCH_DEG * e;
+                final float rotRoll  = ROLL_DEG * f * e;
+
+                // Per-item angle correction, in TRUE screen plane: it must
+                // happen before the pitch tilt, otherwise the tilt
+                // foreshortens it (90 looked like 45 = the diagonal cigar).
+                boolean holder = d.lastStack.is(com.badsmokes.item.ModItems.CIGARETTE_HOLDER);
+                float extraRoll = holder ? HOLDER_FP_EXTRA_ROLL_DEG
+                                : d.cigar ? CIGAR_FP_EXTRA_ROLL_DEG
+                                : 0f;
+
+                poseStack.translate(dx, dy, dz);
+                if (extraRoll != 0f) {
+                    poseStack.mulPose(Axis.ZP.rotationDegrees(extraRoll * f * e));
+                }
+                poseStack.mulPose(Axis.XP.rotationDegrees(rotPitch));
+                poseStack.mulPose(Axis.ZP.rotationDegrees(rotRoll));
+                return;
+            }
         }
 
-        // ── Gesture poses (Forge ActionFirstPersonRenderer parity) ───────────
-        boolean actingLeft = !d.rightHand;
-        float ft = d == null ? 0f : SmokingAnimState.actionProgress(d, pt);
-        boolean isActingHand = (left == actingLeft);
+        // ── One-shot gestures (fabric-port extras) ──────────────────────────
+        if (d.action == SmokingAnimState.Action.NONE) return;
 
-        Pose p = isActingHand ? actingPose(d.action, ft, actingLeft)
-                              : supportPose(d.action, ft, actingLeft);
+        float gt = SmokingAnimState.actionProgress(d, pt);
+        boolean actingLeft = !d.rightHand;
+        boolean isActingHand = (renderingLeft == actingLeft);
+
+        Pose p = isActingHand ? actingPose(d.action, gt, actingLeft)
+                              : supportPose(d.action, gt, actingLeft);
         if (p == null) return;
 
         poseStack.translate(p.x, p.y, p.z);
@@ -136,6 +214,9 @@ public abstract class ItemInHandRendererMixin {
         poseStack.mulPose(Axis.ZP.rotationDegrees(p.roll));
     }
 
+    // ═══════════════════════════════════════════════════════════════════════
+    //  Gesture poses (fabric-port extras; kept from the pre-port version)
+    // ═══════════════════════════════════════════════════════════════════════
     private static class Pose {
         float x, y, z, pitch, yaw, roll;
         Pose(float x, float y, float z, float pitch, float yaw, float roll) {
@@ -144,7 +225,7 @@ public abstract class ItemInHandRendererMixin {
         }
     }
 
-    private Pose actingPose(SmokingAnimState.Action a, float t, boolean left) {
+    private static Pose actingPose(SmokingAnimState.Action a, float t, boolean left) {
         float f = left ? -1f : 1f;
         switch (a) {
             case LIGHTER: {
@@ -171,134 +252,119 @@ public abstract class ItemInHandRendererMixin {
                 return new Pose(f * (-0.16f * ready - 0.30f * strike - 0.38f * hold + 0.16f * wob),
                         0.08f * ready + 0.30f * hold + dance,
                         0.05f * ready + 0.29f * hold,
-                        -12f * ready - 32f * hold,
-                        (-30f * strike + 18f * hold),
-                        (16f * strike + 12f * hold + 22f * wob));
+                        -24f * ready - 34f * hold,
+                        16f * hold,
+                        -20f * strike + 12f * hold + 30f * wob);
             }
             case PACK_DRAW: {
-                float raise = ramp(t, 0f, 0.22f) * (1f - ramp(t, 0.78f, 1f));
+                float raise = ramp(t, 0f, 0.24f) * (1f - ramp(t, 0.76f, 1f));
                 float tap = (t > 0.24f && t < 0.58f)
-                        ? Math.abs(sin((t - 0.24f) * 18f)) * (1f - (t - 0.24f) / 0.34f) : 0f;
-                float pluck = window(t, 0.58f, 0.80f);
-                return new Pose(f * -0.18f * raise,
-                        0.26f * raise - 0.06f * tap + 0.05f * pluck,
-                        0.14f * raise + 0.07f * pluck,
-                        -18f * raise - 10f * tap,
-                        14f * raise,
-                        -52f * raise + 10f * pluck);
+                        ? (float) Math.abs(Math.sin((t - 0.24f) * 18f)) : 0f;
+                return new Pose(f * -0.20f * raise,
+                        0.16f * raise + 0.01f * tap * raise,
+                        0.16f * raise,
+                        -22f * raise - 4f * tap * raise, 10f * raise, 10f * raise);
             }
             case ASHTRAY: {
-                float hold = ramp(t, 0f, 0.20f) * (1f - ramp(t, 0.82f, 1f));
-                return new Pose(f * -0.10f * hold, 0.12f * hold, 0.10f * hold,
-                        -10f * hold, 0f, 6f * hold);
+                float lower = ramp(t, 0.04f, 0.26f);
+                float liftOff = ramp(t, 0.86f, 1f);
+                float press = lower - liftOff;
+                float g = (t > 0.28f && t < 0.84f) ? (t - 0.28f) / 0.56f : -1f;
+                float grind = (g >= 0f) ? (float) Math.cos(g * Math.PI * 4f) * 0.13f : 0f;
+                return new Pose(f * -0.15f * press + f * 0.03f * grind,
+                        0.06f * press,
+                        0.05f * press,
+                        -16f * press, 8f * press, 8f * press + 10f * grind);
             }
             case HOLDER_LOAD: {
-                float bring = ramp(t, 0f, 0.30f);
-                float settle = ramp(t, 0.30f, 0.55f);
-                float admire = window(t, 0.62f, 0.95f);
-                float drop = ramp(t, 0.88f, 1f);
-                float base = bring - drop;
-                return new Pose(f * -0.26f * base,
-                        0.24f * base + 0.03f * admire,
-                        0.20f * base,
-                        -22f * base - 8f * admire,
-                        16f * base,
-                        10f * base - 14f * admire + 4f * settle);
+                float bring = ramp(t, 0f, 0.34f) * (1f - ramp(t, 0.70f, 1f));
+                float pinch = window(t, 0.34f, 0.58f);
+                return new Pose(f * -0.18f * bring,
+                        0.14f * bring + 0.006f * pinch,
+                        0.14f * bring,
+                        -18f * bring - 4f * pinch, 8f * bring, 6f * bring);
             }
             case HOLDER_SMOKE: {
-                float hold = ramp(t, 0f, 0.30f) - ramp(t, 0.74f, 1f);
-                float sip = window(t, 0.36f, 0.66f);
-                float poise = window(t, 0.66f, 0.98f);
-                return new Pose(f * -0.44f * hold,
-                        0.34f * hold + 0.010f * sip,
-                        0.26f * hold + 0.030f * sip,
-                        -34f * hold - 4f * sip,
-                        20f * hold,
-                        16f * hold - 12f * poise);
+                float sip = ramp(t, 0f, 0.22f) * (1f - ramp(t, 0.64f, 1f));
+                float puff = window(t, 0.22f, 0.46f);
+                return new Pose(f * -0.38f * sip,
+                        0.30f * sip,
+                        0.26f * sip,
+                        -30f * sip,
+                        16f * sip,
+                        -12f * puff + 14f * sip);
             }
-            default: { return null; }
+            default: {
+                return null;
+            }
         }
     }
 
-    private Pose supportPose(SmokingAnimState.Action a, float t, boolean actingLeft) {
-        float f = actingLeft ? 1f : -1f;
+    /** The non-acting hand, which rises to meet the acting hand on the
+     *  two-handed gestures. Mirrored from the acting side. */
+    private static Pose supportPose(SmokingAnimState.Action a, float t, boolean actingLeft) {
+        float f = actingLeft ? 1f : -1f; // support hand is the opposite side
         switch (a) {
             case LIGHTER: {
-                float hold = ramp(t, 0.06f, 0.34f) - ramp(t, 0.78f, 1f);
-                float draw = window(t, 0.44f, 0.74f);
-                return new Pose(f * -0.36f * hold,
-                        0.31f * hold + 0.008f * draw,
-                        0.30f * hold + 0.012f * draw,
-                        -30f * hold, 16f * hold, -16f * hold);
+                float lift = ramp(t, 0f, 0.26f);
+                float away = ramp(t, 0.80f, 1f);
+                float hold = lift - away;
+                if (hold == 0f) return null;
+                return new Pose(f * -0.34f * hold, 0.27f * hold, 0.26f * hold,
+                        -26f * hold, -14f * hold, -10f * hold);
             }
             case MATCHES: {
-                float hold = ramp(t, 0.26f, 0.48f) - ramp(t, 0.82f, 1f);
-                float draw = window(t, 0.52f, 0.80f);
-                return new Pose(f * -0.34f * hold,
-                        0.31f * hold + 0.008f * draw,
-                        0.29f * hold + 0.012f * draw,
-                        -30f * hold, 16f * hold, -16f * hold);
+                float ready = ramp(t, 0f, 0.12f);
+                float lift = ramp(t, 0.28f, 0.46f);
+                float away = ramp(t, 0.84f, 1f);
+                float hold = lift - away;
+                float v = 0.6f * ready + 0.4f * hold;
+                if (v == 0f) return null;
+                return new Pose(f * -0.20f * v, 0.14f * v, 0.12f * v,
+                        -16f * v, -10f * v, -8f * v);
+            }
+            case PACK_DRAW: {
+                float raise = ramp(t, 0f, 0.24f) * (1f - ramp(t, 0.76f, 1f));
+                if (raise == 0f) return null;
+                return new Pose(f * -0.12f * raise, 0.10f * raise, 0.10f * raise,
+                        -14f * raise, -6f * raise, -6f * raise);
             }
             case ASHTRAY: {
-                float press = ramp(t, 0.04f, 0.26f) - ramp(t, 0.86f, 1f);
-                float squash = window(t, 0.26f, 0.86f);
-                float g = (t > 0.28f && t < 0.84f) ? (t - 0.28f) / 0.56f : -1f;
-                float gx = 0f, gy = 0f;
-                if (g >= 0f) {
-                    float ang = g * (float) Math.PI * 4f;
-                    float amp = 0.030f * (1f - g * 0.35f);
-                    gx = cos(ang) * amp;
-                    gy = sin(ang) * amp * 0.45f;
-                }
-                return new Pose(f * -0.20f * press + gx * press,
-                        -0.26f * press - 0.03f * squash + gy * press,
-                        0.20f * press,
-                        34f * press + 6f * squash,
-                        (10f * press), (-18f * press));
-            }
-            case HOLDER_SMOKE: {
-                float rest = ramp(t, 0.05f, 0.30f) * (1f - ramp(t, 0.76f, 1f));
-                return new Pose(f * -0.06f * rest, -0.05f * rest, 0.04f * rest,
-                        8f * rest, 0f, 6f * rest);
+                float lower = ramp(t, 0.04f, 0.26f) * (1f - ramp(t, 0.86f, 1f));
+                if (lower == 0f) return null;
+                return new Pose(f * -0.10f * lower, 0.04f * lower, 0.03f * lower,
+                        -10f * lower, -5f * lower, -5f * lower);
             }
             case HOLDER_LOAD: {
-                float bring = ramp(t, 0.05f, 0.34f);
-                float push = ramp(t, 0.40f, 0.62f);
-                float away = ramp(t, 0.68f, 1f);
-                float base = bring * (1f - away);
-                return new Pose(f * (-0.24f * base + 0.05f * push * (1f - away)),
-                        0.24f * base,
-                        0.18f * base + 0.06f * push * (1f - away),
-                        -20f * base, 14f * base, -8f * base);
+                float bring = ramp(t, 0f, 0.34f) * (1f - ramp(t, 0.70f, 1f));
+                if (bring == 0f) return null;
+                return new Pose(f * -0.14f * bring, 0.12f * bring, 0.12f * bring,
+                        -14f * bring, -6f * bring, -5f * bring);
             }
-            default: { return null; }
+            case HOLDER_SMOKE: {
+                float sip = ramp(t, 0f, 0.22f) * (1f - ramp(t, 0.64f, 1f));
+                if (sip == 0f) return null;
+                return new Pose(f * -0.06f * sip, 0.10f * sip, 0.08f * sip,
+                        -8f * sip, -4f * sip, -4f * sip);
+            }
+            default: {
+                return null;
+            }
         }
     }
 
-    // ── Curves / math ─────────────────────────────────────────────────────────
-
+    // ── tiny easing helpers ─────────────────────────────────────────────────
     private static float ramp(float t, float a, float b) {
-        if (t <= a) return 0; if (t >= b) return 1;
-        float x = (t - a) / (b - a);
-        return 1f - (float) Math.pow(1f - x, 3);
+        if (b <= a) return t >= b ? 1f : 0f;
+        float v = (t - a) / (b - a);
+        return v < 0f ? 0f : (v > 1f ? 1f : v);
     }
+
     private static float window(float t, float a, float b) {
-        if (t < a || t > b) return 0;
-        return (float) Math.sin((t - a) / (b - a) * Math.PI);
+        return ramp(t, a, (a + b) * 0.5f) * (1f - ramp(t, (a + b) * 0.5f, b));
     }
-    private static float shake(float t, float freq, float decay) {
-        return (float) (Math.sin(t * freq) * Math.exp(-decay * t));
-    }
-    private static float clamp01(float v) { return v < 0 ? 0 : Math.min(1, v); }
-    private static float clamp(float v, float lo, float hi) {
-        return v < lo ? lo : Math.min(hi, v);
-    }
-    private static float sin01(float v) {
-        return (float) Math.sin(clamp01(v) * Math.PI);
-    }
-    private static float sin(float v) { return (float) Math.sin(v); }
-    private static float cos(float v) { return (float) Math.cos(v); }
-    private static float wrapDeg(float f) {
-        f %= 360f; if (f >= 180f) f -= 360f; if (f < -180f) f += 360f; return f;
+
+    private static float shake(float x, float freq, float decay) {
+        return (float) (Math.sin(x * freq) * Math.exp(-x * decay));
     }
 }

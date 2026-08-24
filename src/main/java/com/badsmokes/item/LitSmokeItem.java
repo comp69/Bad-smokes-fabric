@@ -1,8 +1,8 @@
 package com.badsmokes.item;
 
-import com.badsmokes.BadSmokes;
 import com.badsmokes.component.ModComponents;
 import com.badsmokes.effect.ModEffects;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -20,7 +20,15 @@ import net.minecraft.world.phys.Vec3;
  * Base class for every lit smokable. All puff logic lives here; the concrete
  * variants (cigarette / premium / cigar / cuban) just provide different values.
  *
- * State is stored in data components (not NBT) and synced to clients.
+ * 1.16.5 parity details in this file:
+ *   - vanilla item cooldowns drive re-puffing (1.16.5 checked
+ *     player.getCooldowns().isOnCooldown(this) and added the same cooldown
+ *     after each puff — you see the cooldown sweep on the item)
+ *   - the stack glows (1.16.5 isFoil) while the smoking window is open;
+ *     SmokingTickHandler removes the glow when it ends
+ *   - per-type visual puff scale for the mouth renderer:
+ *       cigarette: 0.30 + 0.70 * puffsLeft / maxPuffs
+ *       cigar:     0.35 + 0.65 * puffsLeft / maxPuffs
  */
 public class LitSmokeItem extends Item {
 
@@ -46,19 +54,17 @@ public class LitSmokeItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        // Frozen while being stubbed out
+        // Frozen while being stubbed out / re-puffing too fast (1.16.5 used
+        // the vanilla cooldown system: same check, same sweep on the icon)
         if (stack.getOrDefault(ModComponents.STUB_TICKS, 0) > 0) {
+            return InteractionResult.FAIL;
+        }
+        if (player.getCooldowns().isOnCooldown(stack)) {
             return InteractionResult.FAIL;
         }
 
         int puffsLeft = getPuffs(stack);
         if (puffsLeft <= 0) return InteractionResult.FAIL;
-
-        // Cooldown
-        long lastPuff = stack.getOrDefault(ModComponents.LAST_PUFF, -10000L);
-        if (!level.isClientSide() && (level.getGameTime() - lastPuff) < puffCooldown) {
-            return InteractionResult.FAIL;
-        }
 
         if (!level.isClientSide()) {
             ServerLevel server = (ServerLevel) level;
@@ -67,12 +73,16 @@ public class LitSmokeItem extends Item {
             stack.set(ModComponents.PUFFS_LEFT, puffsLeft);
             stack.set(ModComponents.IS_SMOKING, true);
             stack.set(ModComponents.SMOKE_TICKS, smokeDuration);
-            stack.set(ModComponents.LAST_PUFF, level.getGameTime());
+
+            // 1.16.5 isFoil: lit item glints while the smoking window is open
+            stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+            // 1.16.5: vanilla cooldown between puffs (visual sweep + gate)
+            player.getCooldowns().addCooldown(stack, puffCooldown);
 
             // Burn the item model down: stage = how many puffs are gone.
-            // 26.x CustomModelData holds four lists (floats, booleans, strings, ints).
             int stage = Math.max(0, Math.min(3, maxPuffs - puffsLeft));
-            stack.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
+            stack.set(DataComponents.CUSTOM_MODEL_DATA,
                     new net.minecraft.world.item.component.CustomModelData(
                             java.util.List.of((float) stage),
                             java.util.List.of(),
@@ -89,7 +99,7 @@ public class LitSmokeItem extends Item {
             server.sendParticles(ParticleTypes.SMOKE, mouth.x, mouth.y - 0.05, mouth.z,
                     cigar ? 6 : 3, 0.08, 0.03, 0.08, 0.005);
 
-            // Effects
+            // Effects (1.16.5 parity)
             int totalPuffs = maxPuffs - puffsLeft;
             player.addEffect(new MobEffectInstance(ModEffects.NICOTINE_BUZZ,
                     180 + totalPuffs * 30, cigar ? 1 : 0, false, true, true));
@@ -110,16 +120,50 @@ public class LitSmokeItem extends Item {
 
             // Tell nearby clients (and this one) about the puff so the
             // arm animation + smoke can play identically everywhere
-            com.badsmokes.net.ModPackets.sendPuff(player, hand == InteractionHand.OFF_HAND, cigar, puffsLeft);
+            com.badsmokes.net.ModPackets.sendPuff(player, hand == InteractionHand.OFF_HAND,
+                    cigar, puffsLeft);
         }
 
         return InteractionResult.SUCCESS;
     }
 
+    /**
+     * Suppresses vanilla's re-equip ("down + up") animation whenever this
+     * stack's components change.
+     *
+     * FIRST-PUFF GLITCH FIX: the first puff writes the whole smoking
+     * component set onto the stack (puffs/smoke ticks/smoking flag), and
+     * every later puff updates them every tick. Vanilla saw a "different"
+     * stack, treated it as an item change, and played its quick down-up
+     * bounce — visible as the cigarette glitching up and down for a split
+     * second on the first puff (and on every smoking tick thereafter).
+     * Returning false here is exactly what Fabric's item renderer mixin
+     * (fabric-item-api-v1 ItemInHandRenderer#modifyProgressAnimation) uses
+     * to keep the hand perfectly still. (This hook was named
+     * allowNbtUpdateAnimation in older Fabric; the 26.1 FabricItem API
+     * calls it allowComponentsUpdateAnimation.)
+     */
+    @Override
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand,
+                                                  ItemStack oldStack, ItemStack newStack) {
+        return false;
+    }
+
     // ── static helpers ────────────────────────────────────────────────────────
 
+    /**
+     * Puffs remaining.
+     *
+     * CREATIVE FIX: a stack pulled straight out of the creative menu (or
+     * /give) has NO components at all, so this used to default to 0 — the
+     * item read as "already finished" and the tick handler binned it the
+     * instant it hit your hand. Defaulting to the item's own maxPuffs makes
+     * a creative-spawned lit cigarette/cigar fully smokable, exactly like
+     * 1.16.5 (whose getPuffsLeft() defaulted to 4 / 8 with no NBT present).
+     */
     public static int getPuffs(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.PUFFS_LEFT, 0);
+        int fallback = stack.getItem() instanceof LitSmokeItem lit ? lit.maxPuffs : 0;
+        return stack.getOrDefault(ModComponents.PUFFS_LEFT, fallback);
     }
 
     public static boolean isSmoking(ItemStack stack) {
@@ -127,9 +171,22 @@ public class LitSmokeItem extends Item {
                 && stack.getOrDefault(ModComponents.SMOKE_TICKS, 0) > 0;
     }
 
-    /** 1.0 fresh -> 0.3 nearly gone. Drives the shrinking visual. */
+    /**
+     * Visual shrink factor for the mouth-rendered item — 1.16.5 exact:
+     *   cigarette getPuffScale = 0.30 + 0.70 * puffsLeft / maxPuffs
+     *   cigar      getPuffScale = 0.35 + 0.65 * puffsLeft / maxPuffs
+     */
+    public static float puffScale(ItemStack stack) {
+        if (!(stack.getItem() instanceof LitSmokeItem lit)) return 1f;
+        int left = getPuffs(stack);
+        if (lit.isCigar()) {
+            return 0.35f + 0.65f * (left / (float) lit.maxPuffs);
+        }
+        return 0.30f + 0.70f * (left / (float) lit.maxPuffs);
+    }
+
+    /** Legacy two-arg form kept for compatibility with older fabric code. */
     public static float puffScale(ItemStack stack, int maxPuffs) {
-        int left = stack.getOrDefault(ModComponents.PUFFS_LEFT, maxPuffs);
-        return 0.3f + 0.7f * (left / (float) maxPuffs);
+        return puffScale(stack);
     }
 }

@@ -14,14 +14,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.UUID;
 
 /**
- * Applies the smoking arm pose.
+ * Raises the smoking arm toward the mouth (third person).
  *
- * Values below are ported 1:1 from the 1.16.5 CigaretteMod's
- * PlayerModelMixin so third-person poses are pixel/degree identical to the
- * original: ARM_RAISE_ANGLE, ARM_INWARD_ANGLE, ARM_LIFT_ANGLE, BODY_ROTATE,
- * HEAD_TILT_X, HEAD_TILT_Y, the inhale/hold wobble constants, the support-arm
- * lerp factor (0.3), and all six gesture curves (Lighter/Matches/Pack
- * Draw/Ashtray/Holder/Holder Smoke) including their exact tick durations.
+ * 1:1 port of the 1.16.5 CigaretteMod mixin/PlayerModelMixin.java:
+ *   ARM_RAISE_ANGLE = -110 deg   ("brings the fist up beside the jaw")
+ *   ARM_INWARD_ANGLE =  38 deg   ("tuck the elbow in so the hand crosses the lips")
+ *   ARM_LIFT_ANGLE  =  -8 deg
+ *   BODY_ROTATE     = 0.10
+ *   HEAD_TILT_X     = 0.06
+ *   HEAD_TILT_Y     = 0.04
+ *   support arm     = xRot *= lerp(eased, 1, 0.3)
+ *   head tilt       = only when eased > 0.6, smoothstepped remap
+ *   wobble          = INHALE 1+sin(phaseTimer*0.30)*0.02
+ *                     HOLD   1+sin(phaseTimer*0.15)*0.01
+ *
+ * The arm that moves comes from Data.rightHand, which the ticker works out
+ * once per tick (off-hand smoking moves the off arm, like the 1.16.5 fix).
+ *
+ * The one-shot gestures (lighter/matches/pack/ashtray/holder) are additive
+ * fabric-port extras; 1.16.5 had no equivalent.
  *
  * ROBUSTNESS: Mojang has shuffled this method between "setupAnim" and
  * "setupAngles" across recent versions, so we inject BOTH with require = 0.
@@ -30,7 +41,7 @@ import java.util.UUID;
 @Mixin(PlayerModel.class)
 public abstract class PlayerModelSmokeMixin {
 
-    // ── Smoking-cycle arm pose (== old PlayerModelMixin) ───────────────────
+    // ── Smoking-cycle arm pose (== 1.16.5 PlayerModelMixin) ────────────────
     private static final float ARM_RAISE_ANGLE  = (float) Math.toRadians(-110f);
     private static final float ARM_INWARD_ANGLE = (float) Math.toRadians(38f);
     private static final float ARM_LIFT_ANGLE   = (float) Math.toRadians(-8f);
@@ -57,25 +68,26 @@ public abstract class PlayerModelSmokeMixin {
 
         PlayerModel model = (PlayerModel) (Object) this;
 
-        // ── One-shot action gestures take priority over the smoking cycle ──
+        // ── One-shot gestures take priority over the cycle (fabric extra) ───
         if (d.action != SmokingAnimState.Action.NONE) {
             applyGesture(model, d.action, SmokingAnimState.actionProgress(d, 1f), d.rightHand);
             syncOverlays(model);
             return;
         }
 
-        final float t = SmokingAnimState.armProgress(d, 1f);
-        if (t <= 0.001f) return;
+        // == 1.16.5: if (d == null || d.armProgress <= 0) return;
+        final float t = d.armProgress;
+        if (t <= 0f) return;
 
         final boolean isRight = d.rightHand;
         final float eased = t * t * (3f - 2f * t);
 
-        // Small breathing wobble once at the mouth (matches old exactly)
+        // Small breathing wobble once at the mouth (matches 1.16.5 exactly)
         float wobble = 1f;
         if (d.phase == SmokingAnimState.PHASE_INHALE) {
-            wobble = 1f + Mth.sin(d.phaseTick * 0.30f) * 0.02f;
+            wobble = 1f + Mth.sin(d.phaseTimer * 0.30f) * 0.02f;
         } else if (d.phase == SmokingAnimState.PHASE_HOLD) {
-            wobble = 1f + Mth.sin(d.phaseTick * 0.15f) * 0.01f;
+            wobble = 1f + Mth.sin(d.phaseTimer * 0.15f) * 0.01f;
         }
 
         final float raise  = ARM_RAISE_ANGLE  * eased * wobble;
@@ -119,14 +131,23 @@ public abstract class PlayerModelSmokeMixin {
         }
     }
 
-    /**
-     * Third-person arms for the one-shot gestures. Ported 1:1 from old
-     * PlayerModelMixin#cigarettemod$actionArms.
-     */
+    /** Copy arm rotations to the sleeve overlays (gesture path). */
+    private static void syncOverlays(PlayerModel model) {
+        model.rightSleeve.xRot = model.rightArm.xRot;
+        model.rightSleeve.yRot = model.rightArm.yRot;
+        model.rightSleeve.zRot = model.rightArm.zRot;
+        model.leftSleeve.xRot  = model.leftArm.xRot;
+        model.leftSleeve.yRot  = model.leftArm.yRot;
+        model.leftSleeve.zRot  = model.leftArm.zRot;
+        model.hat.xRot = model.head.xRot;
+        model.hat.yRot = model.head.yRot;
+        model.hat.zRot = model.head.zRot;
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    //  One-shot gesture arms (fabric-port extras; NOT part of 1.16.5)
+    // ═══════════════════════════════════════════════════════════════════════
     private void applyGesture(PlayerModel model, SmokingAnimState.Action a, float t, boolean right) {
-        // Old code: actLeft = side==LEFT, af = actLeft?-1:1, sf = -af.
-        // Our "right" flag is the acting hand's side; af below is identical
-        // to old's af (mirror for the acting arm), sf identical to old's sf.
         boolean actLeft = !right;
         float af = actLeft ? -1f : 1f;
         float sf = -af;
@@ -177,71 +198,52 @@ public abstract class PlayerModelSmokeMixin {
                 float g = (t > 0.28f && t < 0.84f) ? (t - 0.28f) / 0.56f : -1f;
                 float grind = (g >= 0f) ? Mth.cos(g * (float) Math.PI * 4f) * 0.13f : 0f;
                 actX = (float) Math.toRadians(-40) * press;
-                actZ = (float) Math.toRadians(22) * press * af;
-                supX = (float) Math.toRadians(-34) * press + grind * press;
-                supZ = ((float) Math.toRadians(-30) * press + grind * 0.6f) * -sf;
-                headX = 0.18f * press;
-            }
-            case HOLDER_SMOKE -> {
-                float raise = ramp(t, 0f, 0.30f);
-                float away = ramp(t, 0.74f, 1f);
-                float hold = raise - away;
-                float poise = window(t, 0.66f, 0.98f);
-                actX = (float) Math.toRadians(-96) * hold;
-                actZ = ((float) Math.toRadians(30) * hold
-                     - (float) Math.toRadians(10) * poise) * af;
-                supX = (float) Math.toRadians(-8) * hold;
-                supZ = (float) Math.toRadians(-6) * hold * -sf;
-                headX = 0.09f * hold;
+                actZ = ((float) Math.toRadians(22) * press
+                     + (float) Math.toRadians(12) * grind) * af;
+                supX = (float) Math.toRadians(-35) * press;
+                supZ = (float) Math.toRadians(-16) * press * -sf;
+                headX = 0.08f * press;
             }
             case HOLDER_LOAD -> {
-                float bring = ramp(t, 0f, 0.32f);
-                float away = ramp(t, 0.7f, 1f);
-                float base = bring * (1f - away);
-                float admire = window(t, 0.62f, 0.95f);
-                actX = (float) Math.toRadians(-84) * base
-                     + (float) Math.toRadians(-6) * admire;
-                actZ = (float) Math.toRadians(30) * base * af;
-                supX = (float) Math.toRadians(-84) * base;
-                supZ = (float) Math.toRadians(-30) * base * -sf;
-                headX = 0.12f * base;
+                float bring = ramp(t, 0f, 0.34f) * (1f - ramp(t, 0.70f, 1f));
+                float pinch = window(t, 0.34f, 0.58f);
+                actX = (float) Math.toRadians(-58) * bring
+                     + (float) Math.toRadians(-10) * pinch;
+                actZ = (float) Math.toRadians(24) * bring * af;
+                supX = (float) Math.toRadians(-64) * bring;
+                supZ = (float) Math.toRadians(-20) * bring * -sf;
+                headX = 0.07f * bring;
             }
-            default -> { return; }
+            case HOLDER_SMOKE -> {
+                float sip = ramp(t, 0f, 0.22f) * (1f - ramp(t, 0.64f, 1f));
+                float puff = window(t, 0.22f, 0.46f);
+                actX = (float) Math.toRadians(-96) * sip;
+                actZ = ((float) Math.toRadians(28) * sip
+                     + (float) Math.toRadians(-6) * puff) * af;
+                supX = (float) Math.toRadians(-18) * sip;
+                headX = 0.09f * sip;
+            }
+            default -> { }
         }
 
         act.xRot += actX;
         act.zRot += actZ;
         sup.xRot += supX;
         sup.zRot += supZ;
-
         model.head.xRot += headX;
-        model.hat.xRot = model.head.xRot;
-        model.hat.yRot = model.head.yRot;
-        model.hat.zRot = model.head.zRot;
     }
 
-    private void syncOverlays(PlayerModel model) {
-        model.rightSleeve.xRot = model.rightArm.xRot;
-        model.rightSleeve.yRot = model.rightArm.yRot;
-        model.rightSleeve.zRot = model.rightArm.zRot;
-        model.leftSleeve.xRot = model.leftArm.xRot;
-        model.leftSleeve.yRot = model.leftArm.yRot;
-        model.leftSleeve.zRot = model.leftArm.zRot;
-    }
-
+    // ── tiny easing helpers (shared by gestures) ────────────────────────────
     private static float ramp(float t, float a, float b) {
-        if (t <= a) return 0;
-        if (t >= b) return 1;
-        float x = (t - a) / (b - a);
-        return 1 - (float) Math.pow(1 - x, 3);
+        if (b <= a) return t >= b ? 1f : 0f;
+        return Mth.clamp((t - a) / (b - a), 0f, 1f);
     }
 
     private static float window(float t, float a, float b) {
-        if (t < a || t > b) return 0;
-        return Mth.sin((t - a) / (b - a) * (float) Math.PI);
+        return ramp(t, a, (a + b) * 0.5f) * (1f - ramp(t, (a + b) * 0.5f, b));
     }
 
-    private static float shake(float t, float freq, float decay) {
-        return Mth.sin(t * freq) * (float) Math.exp(-decay * t);
+    private static float shake(float x, float freq, float decay) {
+        return (float) (Math.sin(x * freq) * Math.exp(-x * decay));
     }
 }

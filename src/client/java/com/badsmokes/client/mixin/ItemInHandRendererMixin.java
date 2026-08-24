@@ -59,7 +59,7 @@ public abstract class ItemInHandRendererMixin {
     //   want it HIGHER -> add 0.02 at a time
     // Nothing else needs touching; this is the only vertical control.
     private static final float MOVE_X    = -0.30f;
-    private static final float MOVE_Y    =  0.34f;
+    private static final float MOVE_Y    =  0.16f;
     private static final float MOVE_Z    =  0.24f;
     private static final float PITCH_DEG = -34f;
     private static final float ROLL_DEG  =  16f;
@@ -75,11 +75,11 @@ public abstract class ItemInHandRendererMixin {
     //    45 = diagonal "/"
     //   +180 flips end-for-end
     //
-    // CIGARS: you asked for upright "|", which is the model's own angle.
-    private static final float CIGAR_FP_EXTRA_ROLL_DEG  = 0f;
+
+    private static final float CIGAR_FP_EXTRA_ROLL_DEG  = 90f;
     // CIGARETTE HOLDER: was standing upright "|"; a quarter turn lays it
     // across the mouth like a cigarette.
-    private static final float HOLDER_FP_EXTRA_ROLL_DEG = 90f;
+    private static final float HOLDER_FP_EXTRA_ROLL_DEG = 0f;
 
     /** INVOKE point shared by both method names (26.1.2 render* / 26.2 submit*). */
     private static final String BADSMOKES$ARM_TRANSFORM =

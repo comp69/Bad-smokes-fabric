@@ -58,11 +58,13 @@ public class IgniterItem extends Item {
         LitSmokeItem lit = ModItems.litFor(off.getItem());
 
         // Gesture (fabric-port extra, cosmetic only)
-        ModPackets.sendAction(player, hand,
-                type == Type.MATCHES
-                        ? ModPackets.Action.MATCHES
-                        : ModPackets.Action.LIGHTER,
-                lit != null && lit.isCigar());
+        if (lit != null) {
+            ModPackets.sendAction(player, hand,
+                    type == Type.MATCHES
+                            ? ModPackets.Action.MATCHES
+                            : ModPackets.Action.LIGHTER,
+                    lit.isCigar());
+        }
 
         if (lit == null) {
             // Just flick the lighter / strike a match (visual/audio only)

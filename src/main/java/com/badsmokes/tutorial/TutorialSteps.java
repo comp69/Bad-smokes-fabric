@@ -21,9 +21,9 @@ public class TutorialSteps {
         add("seeds",    null,   com.badsmokes.item.ModItems.TOBACCO_SEEDS, false);
         add("plant",    "seeds",Items.WOODEN_HOE, false);
         add("harvest",  "plant",com.badsmokes.item.ModItems.TOBACCO_LEAF, false);
-        add("dry",      "harvest",com.badsmokes.item.ModItems.DRIED_TOBACCO, false);
+        add("dry",      "rack",com.badsmokes.item.ModItems.DRIED_TOBACCO, false);
         add("supplies", "dry",  com.badsmokes.item.ModItems.ROLLING_PAPER, false);
-        add("roll",     "supplies",com.badsmokes.item.ModItems.CIGARETTE, false);
+        add("roll",     "table",com.badsmokes.item.ModItems.CIGARETTE, false);
         add("fire",     "roll", com.badsmokes.item.ModItems.LIGHTER, false);
         add("light",    "fire", com.badsmokes.item.ModItems.LIT_CIGARETTE, false);
         add("smoke",    "light",com.badsmokes.item.ModItems.LIT_CIGARETTE, false);
@@ -37,6 +37,21 @@ public class TutorialSteps {
         add("ashtray",  "light",com.badsmokes.item.ModItems.ASHTRAY, true);
         add("holder",   "premium",com.badsmokes.item.ModItems.CIGARETTE_HOLDER, true);
         add("connoisseur","cuban",com.badsmokes.item.ModItems.LIT_CUBAN_CIGAR, true);
+
+        // Added later: appended so the saved bit positions above never move.
+        add("rack",     "harvest", com.badsmokes.item.ModItems.DRYING_RACK, false);
+        add("table",    "supplies", com.badsmokes.item.ModItems.ROLLING_TABLE, false);
+        add("fire_cured", "dry",  com.badsmokes.item.ModItems.FIRE_CURED_TOBACCO, true);
+        add("humidor",  "cigar",  com.badsmokes.item.ModItems.HUMIDOR, true);
+        add("pipe",     "dry",    com.badsmokes.item.ModItems.PIPE, true);
+        add("gum",      "smoke",  com.badsmokes.item.ModItems.NICOTINE_GUM, true);
+        add("pass",     "smoke",  com.badsmokes.item.ModItems.LIT_CIGARETTE, true);
+        add("cutter",   "cigar",  com.badsmokes.item.ModItems.CIGAR_CUTTER, true);
+        add("litter",   "smoke",  com.badsmokes.item.ModItems.BUTT, true);
+        add("vending",  "fire",   com.badsmokes.item.ModItems.VENDING_MACHINE, true);
+        add("cannabis", "seeds",  com.badsmokes.item.ModItems.CANNABIS_SEEDS, true);
+        add("joint",    "cannabis", com.badsmokes.item.ModItems.JOINT, true);
+        add("slots",    "fire",   com.badsmokes.item.ModItems.SLOT_MACHINE, true);
     }
 
     private static void add(String id, String parent, Item icon, boolean side) {

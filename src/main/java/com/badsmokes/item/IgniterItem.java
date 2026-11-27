@@ -57,6 +57,41 @@ public class IgniterItem extends Item {
 
         LitSmokeItem lit = ModItems.litFor(off.getItem());
 
+        // A cigar with its cap still on won't draw: cut it first
+        if (ModItems.needsCut(off)) {
+            if (!level.isClientSide()) {
+                player.sendOverlayMessage(net.minecraft.network.chat.Component
+                        .translatable("message.badsmokes.cutter.needs_cut")
+                        .withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+            return InteractionResult.FAIL;
+        }
+
+        // Packed pipe in the off hand: light the bowl
+        if (lit == null && off.getItem() instanceof PipeItem
+                && PipeItem.isPacked(off) && !PipeItem.isLit(off)) {
+            ModPackets.sendAction(player, hand,
+                    type == Type.MATCHES ? ModPackets.Action.MATCHES : ModPackets.Action.LIGHTER,
+                    false);
+            if (!level.isClientSide()) {
+                if (type == Type.MATCHES && player.getRandom().nextFloat() < 0.2f) {
+                    level.playSound(null, player.blockPosition(),
+                            SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.3f, 1.5f);
+                    main.shrink(1);
+                    return InteractionResult.FAIL;
+                }
+                PipeItem.light(off);
+                if (type == Type.MATCHES) {
+                    main.shrink(1);
+                } else {
+                    main.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                }
+                level.playSound(null, player.blockPosition(),
+                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.6f, 0.9f);
+            }
+            return InteractionResult.CONSUME;
+        }
+
         // Gesture (fabric-port extra, cosmetic only)
         if (lit != null) {
             ModPackets.sendAction(player, hand,
@@ -123,26 +158,16 @@ public class IgniterItem extends Item {
                 main.hurtAndBreak(durabilityUse, player, EquipmentSlot.MAINHAND);
             }
 
-            if (type == Type.MATCHES) {
-                level.playSound(null, player.blockPosition(),
-                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.6f, 1.1f);
-                Vec3 pos = player.position()
-                        .add(player.getLookAngle().scale(0.4)).add(0, 1.1, 0);
-                ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
-                        pos.x, pos.y, pos.z, 2, 0.03, 0.03, 0.03, 0.01);
-            } else {
-                level.playSound(null, player.blockPosition(),
-                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.7f, 1.0f);
-                Vec3 pos = player.position()
-                        .add(player.getLookAngle().scale(0.4)).add(0, 1.1, 0);
-                ((ServerLevel) level).sendParticles(ParticleTypes.FLAME,
-                        pos.x, pos.y, pos.z, 3, 0.05, 0.05, 0.05, 0.01);
-                ((ServerLevel) level).sendParticles(ParticleTypes.SMOKE,
-                        pos.x, pos.y + 0.1, pos.z, 2, 0.03, 0.05, 0.03, 0.005);
-            }
+            // Strike/flick sound now; the flare + smoke are spawned by every
+            // client when the flame actually reaches the tip in the gesture
+            // (GestureEffects), instead of at a fixed spot on click.
+            level.playSound(null, player.blockPosition(),
+                    SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS,
+                    type == Type.MATCHES ? 0.6f : 0.7f, type == Type.MATCHES ? 1.1f : 1.0f);
         }
 
-        return InteractionResult.SUCCESS;
+        // CONSUME = no vanilla arm swing; the lighting gesture owns the hand
+        return InteractionResult.CONSUME;
     }
 
     /** 1.16.5 LighterItem durability cost: cig 1 / premium 1 / cigar 2 / cuban 3. */

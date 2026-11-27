@@ -6,15 +6,10 @@
     " I "
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "F": {
-      "item": "minecraft:flint"
-    }
+    "I": "minecraft:iron_ingot",
+    "F": "minecraft:flint"
   },
   "result": {
-    "item": "badsmokes:lighter",
-    "count": 1
+    "id": "badsmokes:lighter"
   }
 }

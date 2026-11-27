@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "badsmokes:butt",
+    "badsmokes:butt",
+    "badsmokes:butt",
+    "badsmokes:butt"
+  ],
+  "result": {
+    "id": "badsmokes:filter",
+    "count": 1
+  }
+}

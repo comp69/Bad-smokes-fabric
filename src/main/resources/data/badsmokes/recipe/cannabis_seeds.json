@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "badsmokes:cannabis_bud"
+  ],
+  "result": {
+    "id": "badsmokes:cannabis_seeds",
+    "count": 2
+  }
+}

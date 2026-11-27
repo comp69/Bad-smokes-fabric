@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:first_drag",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:cigarette"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.sharing_is_caring.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.sharing_is_caring.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

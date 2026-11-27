@@ -51,7 +51,9 @@ public final class SmokeParticles {
         int phase = animData.phase;
         float progress = animData.armProgress;
         boolean isCigar = animData.cigar;
-        int density = DENSITY;
+        float cfg = com.badsmokes.config.BadSmokesConfig.get().particleDensity;
+        if (cfg <= 0.01f) return;                       // smoke turned off in the config
+        int density = Math.max(1, Math.round(DENSITY * cfg));
 
         Vec3 look = player.getLookAngle();
         Vec3 eyePos = player.getEyePosition(1f);
@@ -61,6 +63,10 @@ public final class SmokeParticles {
                 // Ambient wisps from held cigarette
                 if (!animData.lastStack.isEmpty() && tickCounter % 20 == 0) {
                     spawnIdleWisps(mc, player, isCigar);
+                }
+                // Ash flick: the tap lands ~2 ticks into the gesture
+                if (animData.flickTick == 2) {
+                    spawnFlickAsh(mc, player);
                 }
                 playedExhaleSound = false;
             }
@@ -97,7 +103,12 @@ public final class SmokeParticles {
                     playedExhaleSound = true;
                 }
 
-                if (animData.phaseTimer < 15) { // Main exhale burst
+                if (com.badsmokes.client.GuideKey.ringHeld()) {   // Blow Smoke Rings (Sneak by default)             // sneak = blow smoke rings
+                    // two rings, one after the other, like a practised smoker
+                    if (animData.phaseTimer == 1) spawnRing(mc.level, eyePos, look, 0.060, 1f);
+                    else if (animData.phaseTimer == 9 && !isCigar) spawnRing(mc.level, eyePos, look, 0.045, 0.8f);
+                    else if (animData.phaseTimer == 9) spawnRing(mc.level, eyePos, look, 0.050, 1f);
+                } else if (animData.phaseTimer < 15) { // Main exhale burst
                     int count = isCigar ? 4 + density : 2 + density / 2;
                     if (tickCounter % 2 == 0) {
                         spawnExhaleParticles(mc, player, look, eyePos, isCigar,
@@ -129,6 +140,30 @@ public final class SmokeParticles {
 
         mc.level.addParticle(ParticleTypes.SMOKE, pos.x, pos.y, pos.z,
                 0, 0.015, 0);
+    }
+
+    private static void spawnFlickAsh(Minecraft mc, LocalPlayer player) {
+        // Hand side, waist height, a little in front of the body
+        Vec3 look = player.getLookAngle();
+        double fx = look.x, fz = look.z;
+        double len = Math.max(1.0e-4, Math.sqrt(fx * fx + fz * fz));
+        fx /= len; fz /= len;
+        boolean right = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT;
+        SmokingAnimState.Data d = SmokingAnimState.get(player.getUUID());
+        if (d != null) right = d.rightHand;
+        double side = right ? 1.0 : -1.0;
+        // right vector = (-fz, fx) rotated for MC's yaw convention
+        double x = player.getX() + fx * 0.35 - fz * 0.30 * side;
+        double z = player.getZ() + fz * 0.35 + fx * 0.30 * side;
+        double y = player.getY() + 1.05;
+        for (int i = 0; i < 3; i++) {
+            mc.level.addParticle(ParticleTypes.WHITE_ASH,
+                    x + (player.getRandom().nextDouble() - 0.5) * 0.06,
+                    y + (player.getRandom().nextDouble() - 0.5) * 0.04,
+                    z + (player.getRandom().nextDouble() - 0.5) * 0.06,
+                    0, -0.02, 0);
+        }
+        mc.level.addParticle(ParticleTypes.SMOKE, x, y, z, 0, 0.01, 0);
     }
 
     private static void spawnTrailParticle(Minecraft mc, LocalPlayer player,
@@ -208,6 +243,23 @@ public final class SmokeParticles {
                     y + (player.getRandom().nextDouble() - 0.5) * 0.05,
                     z + (player.getRandom().nextDouble() - 0.5) * 0.1,
                     vx, vy, vz);
+        }
+    }
+
+    /**
+     * A smoke ring: one ring-shaped particle that faces the way it was blown,
+     * drifts out, slows, widens and fades (see SmokeRingParticle). A couple of
+     * faint wisps come out with it.
+     */
+    public static void spawnRing(net.minecraft.world.level.Level level, Vec3 eyePos, Vec3 look,
+                                 double speed, float size) {
+        Vec3 f = look.normalize();
+        Vec3 c = eyePos.add(f.scale(0.32)).add(0, -0.06, 0);
+        Vec3 v = f.scale(speed * (0.9 + 0.2 * size));
+        level.addParticle(com.badsmokes.particle.ModParticles.SMOKE_RING, c.x, c.y, c.z, v.x, v.y, v.z);
+        for (int i = 0; i < 2; i++) {
+            level.addParticle(ParticleTypes.SMOKE, c.x, c.y, c.z,
+                    f.x * 0.01 + (Math.random() - 0.5) * 0.006, 0.006, f.z * 0.01 + (Math.random() - 0.5) * 0.006);
         }
     }
 

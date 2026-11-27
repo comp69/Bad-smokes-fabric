@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:hand_rolled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:lit_cigarette"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.first_drag.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.first_drag.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

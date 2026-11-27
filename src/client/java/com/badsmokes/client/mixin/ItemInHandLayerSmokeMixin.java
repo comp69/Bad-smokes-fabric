@@ -115,7 +115,10 @@ public abstract class ItemInHandLayerSmokeMixin {
 
         Minecraft mc = Minecraft.getInstance();
         float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        float t = SmokingAnimState.armProgress(d, pt);
+        // Same effective reach the arm uses (PlayerModelSmokeMixin): the
+        // cycle cross-fades out under gestures, so item and arm stay paired.
+        SmokingAnimState.Pose pose = SmokingAnimState.pose(d, pt);
+        float t = pose.reach * (1f - pose.gesture);
 
         // ── Hide flags from the render state (no double render, ever) ───────
         boolean shouldHide = t > 0.02f && !d.lastStack.isEmpty()
@@ -132,7 +135,8 @@ public abstract class ItemInHandLayerSmokeMixin {
         final boolean isCigar = d.lastStack.getItem() instanceof LitSmokeItem lit
                 && lit.isCigar();
         final boolean isRight = d.rightHand;
-        final float e = t * t * (3f - 2f * t);
+        // Pose curves are already eased; don't ease twice.
+        final float e = t;
 
         // ── Angles (captured with the same partial-tick lerp as 1.16.5) ─────
         float headYaw = access.badsmokes$getHeadYaw();
@@ -174,11 +178,10 @@ public abstract class ItemInHandLayerSmokeMixin {
         double pz = Mth.lerp(e, (float) handZ, (float) mouthZ);
         py += ARC_HEIGHT * Math.sin(Math.PI * e);
 
-        if (d.phase == SmokingAnimState.PHASE_EXHALE) {
-            double push = 0.025 * (d.phaseTimer / 20.0);
-            px += hfX * push;
-            pz += hfZ * push;
-        }
+        // Draw: filter pressed to the lips. Exhale: eased forward/aside.
+        double push = 0.012 * pose.draw + 0.025 * pose.exhale;
+        px += hfX * push;
+        pz += hfZ * push;
 
         float scale = (isCigar ? SCALE_CIGAR : SCALE_CIGARETTE)
                 * LitSmokeItem.puffScale(d.lastStack);
@@ -215,7 +218,7 @@ public abstract class ItemInHandLayerSmokeMixin {
         poseStack.translate(0.0D, 0.0D, AXIS_PUSH * e);
 
         // Sprite alignment last in code = applied first to the vertices
-        boolean isHolder = d.lastStack.is(com.badsmokes.item.ModItems.CIGARETTE_HOLDER);
+        boolean isHolder = com.badsmokes.item.ModItems.isHolderLike(d.lastStack);
         poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90f));
         poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(
                 isHolder ? SPRITE_DEG_HOLDER

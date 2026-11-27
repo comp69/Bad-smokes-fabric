@@ -1,0 +1,66 @@
+{
+  "textures": {
+    "c": "badsmokes:block/table_cig_tube",
+    "f": "badsmokes:block/table_filter",
+    "t": "badsmokes:block/table_tobacco",
+    "particle": "badsmokes:block/table_cig_tube"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        16,
+        7.3
+      ],
+      "to": [
+        12,
+        17.4,
+        8.7
+      ],
+      "faces": {
+        "south": {
+          "texture": "#c",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#c",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#c",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#f"
+        },
+        "east": {
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

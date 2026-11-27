@@ -6,12 +6,11 @@
     "FFF"
   ],
   "key": {
-    "P": { "item": "badsmokes:rolling_paper" },
-    "T": { "item": "badsmokes:dried_tobacco" },
-    "F": { "item": "badsmokes:filter" }
+    "P": "badsmokes:rolling_paper",
+    "T": "badsmokes:dried_tobacco",
+    "F": "badsmokes:filter"
   },
   "result": {
-    "item": "badsmokes:cigarette_pack",
-    "count": 1
+    "id": "badsmokes:cigarette_pack"
   }
 }

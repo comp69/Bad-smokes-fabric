@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "badsmokes:tobacco_seeds"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:tobacco_seeds"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.root.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:block/spruce_planks"
+  }
+}

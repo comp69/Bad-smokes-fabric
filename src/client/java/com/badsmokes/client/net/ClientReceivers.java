@@ -49,7 +49,18 @@ public class ClientReceivers {
                     }
 
                     Vec3 look = new Vec3(payload.lookX(), payload.lookY(), payload.lookZ());
-                    int count = payload.cigar() ? 15 : 10;
+                    float cfg = com.badsmokes.config.BadSmokesConfig.get().particleDensity;
+                    if (cfg <= 0.01f) return;
+
+                    // Sneaking while exhaling blows smoke rings
+                    if (payload.ring()) {   // Blow Smoke Rings held (Sneak by default)
+                        Vec3 eye = new Vec3(payload.x(), payload.y(), payload.z())
+                                .subtract(look.scale(0.35));
+                        com.badsmokes.client.anim.SmokeParticles.spawnRing(mc.level, eye, look, 0.055, 1f);
+                        com.badsmokes.client.anim.SmokeParticles.spawnRing(mc.level, eye, look, 0.035, 0.8f);
+                        return;
+                    }
+                    int count = Math.max(1, Math.round((payload.cigar() ? 15 : 10) * cfg));
 
                     // Type 0 = normal exhale (exact 1.16.5 values)
                     for (int i = 0; i < count; i++) {
@@ -65,6 +76,11 @@ public class ClientReceivers {
                                 vx, vy, vz);
                     }
                 });
+
+        // ── Habit meter ───────────────────────────────────────────────────────
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.HabitPayload.TYPE,
+                (payload, context) -> com.badsmokes.client.gui.HabitHud.update(
+                        payload.tolerance(), payload.secondsSinceSmoke(), payload.addiction()));
 
         // ── Tutorial unlock + sync ────────────────────────────────────────────
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.UnlockStepPayload.TYPE,

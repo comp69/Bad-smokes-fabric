@@ -64,6 +64,7 @@ public class CigarettePackItem extends Item {
         // Cooldown to prevent spam (== 1.16.5)
         player.getCooldowns().addCooldown(stack, 10);
 
-        return InteractionResult.SUCCESS;
+        // CONSUME = no vanilla arm swing; the draw gesture owns the hand
+        return InteractionResult.CONSUME;
     }
 }

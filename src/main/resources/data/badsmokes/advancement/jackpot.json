@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:slot_machine"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.jackpot.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.jackpot.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

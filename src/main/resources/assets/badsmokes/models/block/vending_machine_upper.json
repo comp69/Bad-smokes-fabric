@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "badsmokes:block/vending_machine_front_upper",
+    "side": "badsmokes:block/vending_machine_side",
+    "top": "badsmokes:block/vending_machine_top",
+    "particle": "badsmokes:block/vending_machine_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13,
+        0.5
+      ],
+      "to": [
+        15,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#front",
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#front",
+          "uv": [
+            1,
+            2,
+            15,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#front",
+          "uv": [
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#front",
+          "uv": [
+            14,
+            1,
+            15,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

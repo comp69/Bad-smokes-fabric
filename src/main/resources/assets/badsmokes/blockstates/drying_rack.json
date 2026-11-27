@@ -1,0 +1,1763 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_smoked"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_smoked"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_smoked"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_fresh"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_wilted"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_golden"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_cured"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_smoked"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_smoked",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_smoked",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_smoked",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_fresh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_wilted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_golden",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_cured",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_smoked",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_smoked",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_smoked",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_smoked",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_fresh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_wilted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_golden",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_cured",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_smoked",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud1_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "1|2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf1_smoked",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud2_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "2|3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf2_smoked",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud3_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "3|4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf3_smoked",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "0",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_fresh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "1",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_wilted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "2",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_golden",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "3",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_bud4_cured",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "leaves": "4",
+        "cure": "3",
+        "smoked": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/drying_rack_leaf4_smoked",
+        "y": 270
+      }
+    }
+  ]
+}

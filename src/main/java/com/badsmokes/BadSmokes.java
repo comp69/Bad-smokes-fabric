@@ -3,7 +3,12 @@ package com.badsmokes;
 import com.badsmokes.block.ModBlocks;
 import com.badsmokes.component.ModComponents;
 import com.badsmokes.effect.ModEffects;
+import com.badsmokes.config.BadSmokesConfig;
 import com.badsmokes.events.SmokingTickHandler;
+import com.badsmokes.events.WorldInteractions;
+import com.badsmokes.habit.Habit;
+import com.badsmokes.world.ModLoot;
+import com.badsmokes.world.ModVillagers;
 import com.badsmokes.item.ModItems;
 import com.badsmokes.net.ModPackets;
 import com.badsmokes.tutorial.TutorialTracker;
@@ -26,13 +31,22 @@ public class BadSmokes implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        BadSmokesConfig.load();
         ModComponents.initialize();
         ModBlocks.initialize();
+        com.badsmokes.block.entity.ModBlockEntities.initialize();
         ModItems.initialize();
         ModEffects.initialize();
+        com.badsmokes.particle.ModParticles.initialize();
 
         ModPackets.initialize();
         SmokingTickHandler.register();
+        WorldInteractions.register();
+        com.badsmokes.util.ServerTasks.register();
+        com.badsmokes.events.Sharing.register();
+        Habit.register();
+        ModVillagers.initialize();
+        ModLoot.initialize();
         TutorialTracker.register();
 
         registerCreativeTab();

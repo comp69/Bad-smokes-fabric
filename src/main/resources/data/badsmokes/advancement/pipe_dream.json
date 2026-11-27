@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:hand_rolled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:pipe"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.pipe_dream.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.pipe_dream.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

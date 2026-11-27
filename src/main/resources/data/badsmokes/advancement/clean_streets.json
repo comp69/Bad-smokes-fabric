@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:butt"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.clean_streets.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.clean_streets.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

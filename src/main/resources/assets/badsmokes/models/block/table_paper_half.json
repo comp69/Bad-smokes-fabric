@@ -1,0 +1,60 @@
+{
+  "textures": {
+    "p": "badsmokes:block/table_paper",
+    "particle": "badsmokes:block/table_paper"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        16,
+        5
+      ],
+      "to": [
+        12,
+        16.05,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#p"
+        },
+        "down": {
+          "texture": "#p"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        16,
+        8
+      ],
+      "to": [
+        12,
+        17.25,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#p"
+        },
+        "south": {
+          "texture": "#p"
+        },
+        "east": {
+          "texture": "#p"
+        },
+        "west": {
+          "texture": "#p"
+        },
+        "up": {
+          "texture": "#p"
+        },
+        "down": {
+          "texture": "#p"
+        }
+      }
+    }
+  ]
+}

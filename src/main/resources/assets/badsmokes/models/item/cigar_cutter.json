@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "badsmokes:item/cigar_cutter"
+  }
+}

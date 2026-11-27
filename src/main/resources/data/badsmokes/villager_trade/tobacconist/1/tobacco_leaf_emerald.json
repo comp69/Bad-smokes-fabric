@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "badsmokes:tobacco_leaf",
+    "count": 16
+  },
+  "xp": 2
+}

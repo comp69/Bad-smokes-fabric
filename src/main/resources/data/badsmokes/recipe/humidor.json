@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "PWP",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "minecraft:glass_pane",
+    "W": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "badsmokes:humidor",
+    "count": 1
+  }
+}

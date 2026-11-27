@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "badsmokes:ground_cannabis",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar",
+    "minecraft:wheat",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "badsmokes:cannabis_brownie",
+    "count": 2
+  }
+}

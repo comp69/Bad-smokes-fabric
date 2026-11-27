@@ -8,9 +8,28 @@
       "model": "badsmokes:item/lit_cigarette"
     },
     "entries": [
-      { "threshold": 1, "model": { "type": "minecraft:model", "model": "badsmokes:item/lit_cigarette_puff1" } },
-      { "threshold": 2, "model": { "type": "minecraft:model", "model": "badsmokes:item/lit_cigarette_puff2" } },
-      { "threshold": 3, "model": { "type": "minecraft:model", "model": "badsmokes:item/lit_cigarette_puff3" } }
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "badsmokes:item/lit_cigarette_puff1"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "badsmokes:item/lit_cigarette_puff2"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "badsmokes:item/lit_cigarette_puff3"
+        }
+      }
     ]
-  }
+  },
+  "hand_animation_on_swap": false
 }

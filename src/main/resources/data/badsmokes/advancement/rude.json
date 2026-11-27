@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:first_drag",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:lit_cigar"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.rude.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.rude.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

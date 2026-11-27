@@ -2,6 +2,7 @@ package com.badsmokes.item;
 
 import com.badsmokes.component.ModComponents;
 import com.badsmokes.effect.ModEffects;
+import com.badsmokes.habit.Habit;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -36,17 +37,26 @@ public class LitSmokeItem extends Item {
     private final int maxPuffs;
     private final int smokeDuration;
     private final int puffCooldown;
+    /** A joint: gets you high instead of feeding the nicotine habit. */
+    private final boolean herb;
 
     public LitSmokeItem(Properties properties, boolean cigar, int maxPuffs,
                         int smokeDuration, int puffCooldown) {
+        this(properties, cigar, maxPuffs, smokeDuration, puffCooldown, false);
+    }
+
+    public LitSmokeItem(Properties properties, boolean cigar, int maxPuffs,
+                        int smokeDuration, int puffCooldown, boolean herb) {
         super(properties);
         this.cigar = cigar;
         this.maxPuffs = maxPuffs;
         this.smokeDuration = smokeDuration;
         this.puffCooldown = puffCooldown;
+        this.herb = herb;
     }
 
     public boolean isCigar() { return cigar; }
+    public boolean isHerb() { return herb; }
     public int maxPuffs() { return maxPuffs; }
     public int smokeDuration() { return smokeDuration; }
 
@@ -99,13 +109,27 @@ public class LitSmokeItem extends Item {
             server.sendParticles(ParticleTypes.SMOKE, mouth.x, mouth.y - 0.05, mouth.z,
                     cigar ? 6 : 3, 0.08, 0.03, 0.08, 0.005);
 
-            // Effects (1.16.5 parity)
             int totalPuffs = maxPuffs - puffsLeft;
-            player.addEffect(new MobEffectInstance(ModEffects.NICOTINE_BUZZ,
-                    180 + totalPuffs * 30, cigar ? 1 : 0, false, true, true));
-            if (cigar) {
-                player.addEffect(new MobEffectInstance(ModEffects.SMOKERS_CALM,
-                        300 + totalPuffs * 30, 0, false, true, true));
+            if (herb) {
+                // Joint: the high builds with every puff (II after 3, III after 5)
+                int amp = totalPuffs >= 5 ? 2 : totalPuffs >= 3 ? 1 : 0;
+                MobEffectInstance cur = player.getEffect(ModEffects.HIGH);
+                int dur = 900 + totalPuffs * 240 + (cur == null ? 0 : Math.min(1200, cur.getDuration() / 2));
+                player.addEffect(new MobEffectInstance(ModEffects.HIGH,
+                        Math.round(dur * com.badsmokes.config.BadSmokesConfig.get().effectStrength),
+                        amp, false, true, true));
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    com.badsmokes.habit.ModAdvancements.award(sp, "good_vibes");
+                }
+            } else {
+                // Effects (1.16.5 parity), shortened by tolerance
+                player.addEffect(new MobEffectInstance(ModEffects.NICOTINE_BUZZ,
+                        Habit.duration(player, 180 + totalPuffs * 30), cigar ? 1 : 0, false, true, true));
+                if (cigar) {
+                    player.addEffect(new MobEffectInstance(ModEffects.SMOKERS_CALM,
+                            Habit.duration(player, 300 + totalPuffs * 30), 0, false, true, true));
+                }
+                Habit.onPuff(player, cigar ? 3f : 2f);
             }
 
             // Slight saturation nibble, flavours the "buzz"

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "badsmokes:rolling_paper",
+    "#minecraft:wool_carpets"
+  ],
+  "result": {
+    "id": "badsmokes:rolling_table",
+    "count": 1
+  }
+}

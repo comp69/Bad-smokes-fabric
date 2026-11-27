@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "f": "badsmokes:block/table_filter",
+    "particle": "badsmokes:block/table_filter"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        16.05,
+        7
+      ],
+      "to": [
+        5.2,
+        17.1,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f"
+        },
+        "south": {
+          "texture": "#f"
+        },
+        "east": {
+          "texture": "#f"
+        },
+        "west": {
+          "texture": "#f"
+        },
+        "up": {
+          "texture": "#f"
+        },
+        "down": {
+          "texture": "#f"
+        }
+      }
+    }
+  ]
+}

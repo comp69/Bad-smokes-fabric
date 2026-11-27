@@ -60,7 +60,7 @@ public class SmokingTickHandler {
         if (stack.isEmpty()) return;
 
         LitSmokeItem lit = stack.getItem() instanceof LitSmokeItem l ? l : null;
-        boolean holder = stack.is(ModItems.CIGARETTE_HOLDER);
+        boolean holder = ModItems.isHolderLike(stack);
         if (lit == null && !holder) return;
         boolean cigar = lit != null && lit.isCigar();
 
@@ -77,9 +77,8 @@ public class SmokingTickHandler {
             stub--;
             stack.set(ModComponents.STUB_TICKS, stub);
             if (stub <= 0) {
-                player.level().playSound(null, player.blockPosition(),
-                        SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS,
-                        0.45f, cigar ? 1.0f : 1.3f);
+                // (the hiss plays client-side when the ember is pressed into
+                // the tray, see GestureEffects; the butt just goes quietly)
                 player.getInventory().setItem(slot, ItemStack.EMPTY);
             }
             return;
@@ -97,6 +96,11 @@ public class SmokingTickHandler {
             return;
         }
 
+        // ── 1b. Rain / water puts out a lit smoke held in a hand ─────────────
+        if (lit != null && heldInHand && WorldInteractions.maybeDouse(player, slot, stack, lit)) {
+            return;
+        }
+
         // ── 2. Smoke timer countdown ─────────────────────────────────────────
         if (stack.getOrDefault(ModComponents.IS_SMOKING, false)) {
             int timer = stack.getOrDefault(ModComponents.SMOKE_TICKS, 0) - 1;
@@ -110,7 +114,12 @@ public class SmokingTickHandler {
                     Vec3 look = player.getLookAngle();
                     Vec3 mouth = player.getEyePosition(1.0f)
                             .add(look.scale(0.35)).add(0, -0.02, 0);
-                    ModPackets.sendExhale(player, mouth, look, cigar);
+                    boolean ring = com.badsmokes.net.KeyState.ring(player);
+                    ModPackets.sendExhale(player, mouth, look, cigar, ring);
+                    Sharing.onExhale(player, cigar, lit != null && lit.isHerb(), ring);
+                    if (ring) {
+                        com.badsmokes.habit.ModAdvancements.award(player, "smoke_ring");
+                    }
                 }
                 return;
             }
@@ -138,10 +147,41 @@ public class SmokingTickHandler {
                 || (stack.has(ModComponents.PUFFS_LEFT)
                     && stack.getOrDefault(ModComponents.PUFFS_LEFT, 1) <= 0);
         if (usedUp) {
+            com.badsmokes.habit.Habit.onFinished(player);
+            if (heldInHand && com.badsmokes.config.BadSmokesConfig.get().buttLitter) {
+                // flick the butt away: the hand keeps it for the flick, then
+                // it flies off and lands as litter
+                net.minecraft.world.InteractionHand hand = stack == player.getMainHandItem()
+                        ? net.minecraft.world.InteractionHand.MAIN_HAND
+                        : net.minecraft.world.InteractionHand.OFF_HAND;
+                stack.set(ModComponents.STUB_TICKS, FLICK_TICKS);
+                ModPackets.sendAction(player, hand, ModPackets.Action.FLICK, cigar);
+                com.badsmokes.util.ServerTasks.later(FLICK_RELEASE, () -> flickButt(player));
+                return;
+            }
             player.level().playSound(null, player.blockPosition(),
                     SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS,
                     0.30f, cigar ? 1.2f : 1.5f);
             player.getInventory().setItem(slot, ItemStack.EMPTY);
         }
+    }
+
+    /** FLICK gesture: the butt leaves the fingers at FLICK_RELEASE, the stack is gone at FLICK_TICKS. */
+    private static final int FLICK_TICKS = 12;
+    private static final int FLICK_RELEASE = 8;
+
+    private static void flickButt(ServerPlayer player) {
+        if (player.isRemoved()) return;
+        Vec3 look = player.getLookAngle();
+        Vec3 from = player.getEyePosition().add(look.scale(0.4)).add(0, -0.3, 0);
+        net.minecraft.world.entity.item.ItemEntity e = new net.minecraft.world.entity.item.ItemEntity(
+                player.level(), from.x, from.y, from.z,
+                new ItemStack(com.badsmokes.item.ModItems.BUTT),
+                look.x * 0.28, 0.16 + look.y * 0.2, look.z * 0.28);
+        e.setPickUpDelay(60);
+        e.setThrower(player);
+        player.level().addFreshEntity(e);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.FIRE_EXTINGUISH,
+                SoundSource.PLAYERS, 0.2f, 1.9f);
     }
 }

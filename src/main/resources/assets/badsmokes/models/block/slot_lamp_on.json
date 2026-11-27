@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "l": "badsmokes:block/slot_lamp_on",
+    "particle": "badsmokes:block/slot_lamp_on"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        16,
+        7
+      ],
+      "to": [
+        10,
+        17.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#l",
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#l",
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#l",
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#l",
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#l",
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#l",
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

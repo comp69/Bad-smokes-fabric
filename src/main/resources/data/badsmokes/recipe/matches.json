@@ -1,11 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    { "item": "minecraft:stick" },
-    { "item": "minecraft:gunpowder" }
+    "minecraft:stick",
+    "minecraft:gunpowder"
   ],
   "result": {
-    "item": "badsmokes:matches",
+    "id": "badsmokes:matches",
     "count": 4
   }
 }

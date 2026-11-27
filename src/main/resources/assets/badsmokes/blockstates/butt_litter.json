@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "butts=1": [
+      {
+        "model": "badsmokes:block/butt_litter1"
+      },
+      {
+        "model": "badsmokes:block/butt_litter1",
+        "y": 90
+      },
+      {
+        "model": "badsmokes:block/butt_litter1",
+        "y": 180
+      },
+      {
+        "model": "badsmokes:block/butt_litter1",
+        "y": 270
+      }
+    ],
+    "butts=2": [
+      {
+        "model": "badsmokes:block/butt_litter2"
+      },
+      {
+        "model": "badsmokes:block/butt_litter2",
+        "y": 90
+      },
+      {
+        "model": "badsmokes:block/butt_litter2",
+        "y": 180
+      },
+      {
+        "model": "badsmokes:block/butt_litter2",
+        "y": 270
+      }
+    ],
+    "butts=3": [
+      {
+        "model": "badsmokes:block/butt_litter3"
+      },
+      {
+        "model": "badsmokes:block/butt_litter3",
+        "y": 90
+      },
+      {
+        "model": "badsmokes:block/butt_litter3",
+        "y": 180
+      },
+      {
+        "model": "badsmokes:block/butt_litter3",
+        "y": 270
+      }
+    ],
+    "butts=4": [
+      {
+        "model": "badsmokes:block/butt_litter4"
+      },
+      {
+        "model": "badsmokes:block/butt_litter4",
+        "y": 90
+      },
+      {
+        "model": "badsmokes:block/butt_litter4",
+        "y": 180
+      },
+      {
+        "model": "badsmokes:block/butt_litter4",
+        "y": 270
+      }
+    ]
+  }
+}

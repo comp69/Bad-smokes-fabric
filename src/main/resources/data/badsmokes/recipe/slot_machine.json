@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "RDR",
+    "III"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "L": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "D": "minecraft:diamond",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "badsmokes:slot_machine",
+    "count": 1
+  }
+}

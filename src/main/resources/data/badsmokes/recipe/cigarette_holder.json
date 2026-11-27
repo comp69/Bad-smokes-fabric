@@ -6,12 +6,11 @@
     "N  "
   ],
   "key": {
-    "G": { "item": "minecraft:gold_nugget" },
-    "S": { "item": "minecraft:stick" },
-    "N": { "item": "minecraft:iron_nugget" }
+    "G": "minecraft:gold_nugget",
+    "S": "minecraft:stick",
+    "N": "minecraft:iron_nugget"
   },
   "result": {
-    "item": "badsmokes:cigarette_holder",
-    "count": 1
+    "id": "badsmokes:cigarette_holder"
   }
 }

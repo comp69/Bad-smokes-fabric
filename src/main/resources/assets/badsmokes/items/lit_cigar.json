@@ -8,8 +8,21 @@
       "model": "badsmokes:item/lit_cigar"
     },
     "entries": [
-      { "threshold": 1, "model": { "type": "minecraft:model", "model": "badsmokes:item/lit_cigar_puff1" } },
-      { "threshold": 2, "model": { "type": "minecraft:model", "model": "badsmokes:item/lit_cigar_puff2" } }
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "badsmokes:item/lit_cigar_puff1"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "badsmokes:item/lit_cigar_puff2"
+        }
+      }
     ]
-  }
+  },
+  "hand_animation_on_swap": false
 }

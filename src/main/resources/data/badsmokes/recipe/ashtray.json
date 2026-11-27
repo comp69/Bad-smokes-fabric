@@ -5,10 +5,9 @@
     "BBB"
   ],
   "key": {
-    "B": { "item": "minecraft:brick" }
+    "B": "minecraft:brick"
   },
   "result": {
-    "item": "badsmokes:ashtray",
-    "count": 1
+    "id": "badsmokes:ashtray"
   }
 }

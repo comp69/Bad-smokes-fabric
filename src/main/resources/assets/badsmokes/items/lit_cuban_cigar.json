@@ -2,5 +2,6 @@
   "model": {
     "type": "minecraft:model",
     "model": "badsmokes:item/lit_cuban_cigar"
-  }
+  },
+  "hand_animation_on_swap": false
 }

@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:hang_em_high",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:rolling_table"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.hand_rolled.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.hand_rolled.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

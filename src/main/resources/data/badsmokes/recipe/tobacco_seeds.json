@@ -1,10 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    { "item": "badsmokes:tobacco_leaf" }
+    "badsmokes:tobacco_leaf"
   ],
   "result": {
-    "item": "badsmokes:tobacco_seeds",
+    "id": "badsmokes:tobacco_seeds",
     "count": 2
   }
 }

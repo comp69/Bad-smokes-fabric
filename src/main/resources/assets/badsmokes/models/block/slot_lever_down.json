@@ -1,0 +1,232 @@
+{
+  "textures": {
+    "stick": "minecraft:block/iron_block",
+    "ball": "minecraft:block/red_wool",
+    "base": "minecraft:block/gold_block",
+    "particle": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.7,
+        7.5,
+        7.8
+      ],
+      "to": [
+        1,
+        10,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.4,
+        9,
+        8.6
+      ],
+      "to": [
+        0.4,
+        14.5,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stick",
+          "uv": [
+            7,
+            0,
+            8,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#stick",
+          "uv": [
+            7,
+            0,
+            8,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#stick",
+          "uv": [
+            7,
+            0,
+            8,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#stick",
+          "uv": [
+            7,
+            0,
+            8,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#stick",
+          "uv": [
+            7,
+            0,
+            8,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#stick",
+          "uv": [
+            7,
+            0,
+            8,
+            6
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          0,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "from": [
+        -0.9,
+        14.5,
+        8.1
+      ],
+      "to": [
+        0.9,
+        16.3,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball",
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#ball",
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#ball",
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#ball",
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#ball",
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#ball",
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          0,
+          9,
+          9
+        ]
+      }
+    }
+  ]
+}

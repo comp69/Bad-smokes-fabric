@@ -1,0 +1,265 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "badsmokes:block/ashtray"
+      }
+    },
+    {
+      "when": {
+        "b1": "cigarette"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt1_cigarette"
+      }
+    },
+    {
+      "when": {
+        "b1": "premium"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt1_premium"
+      }
+    },
+    {
+      "when": {
+        "b1": "cigar"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt1_cigar"
+      }
+    },
+    {
+      "when": {
+        "b1": "cuban"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt1_cuban"
+      }
+    },
+    {
+      "when": {
+        "b2": "cigarette"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt2_cigarette"
+      }
+    },
+    {
+      "when": {
+        "b2": "premium"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt2_premium"
+      }
+    },
+    {
+      "when": {
+        "b2": "cigar"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt2_cigar"
+      }
+    },
+    {
+      "when": {
+        "b2": "cuban"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt2_cuban"
+      }
+    },
+    {
+      "when": {
+        "b3": "cigarette"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt3_cigarette",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b3": "premium"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt3_premium",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b3": "cigar"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt3_cigar",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b3": "cuban"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt3_cuban",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b4": "cigarette"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt4_cigarette",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b4": "premium"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt4_premium",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b4": "cigar"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt4_cigar",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "b4": "cuban"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_butt4_cuban",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "resting": "cigarette",
+        "left": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cigarette_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cigarette",
+        "left": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cigarette_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cigarette",
+        "left": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cigarette_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "premium",
+        "left": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_premium_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "premium",
+        "left": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_premium_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "premium",
+        "left": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_premium_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cigar",
+        "left": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cigar_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cigar",
+        "left": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cigar_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cigar",
+        "left": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cigar_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cuban",
+        "left": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cuban_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cuban",
+        "left": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cuban_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "resting": "cuban",
+        "left": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/ashtray_rest_cuban_3",
+        "y": 180
+      }
+    }
+  ]
+}

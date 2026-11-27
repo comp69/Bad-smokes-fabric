@@ -88,10 +88,12 @@ public class CigaretteHolderItem extends Item {
                 level.playSound(null, player.blockPosition(),
                         SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 0.3f, 2.0f);
                 player.addEffect(new MobEffectInstance(ModEffects.NICOTINE_BUZZ,
-                        220, 0, false, true, true));
+                        com.badsmokes.habit.Habit.duration(player, 220), 0, false, true, true));
+                com.badsmokes.habit.Habit.onPuff(player, 1.5f);
 
                 if (puffs <= 0) {
                     holder.set(ModComponents.HOLDER_LOADED, false);
+                    com.badsmokes.habit.Habit.onFinished(player);
                     level.playSound(null, player.blockPosition(),
                             SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.2f, 1.5f);
                     // Burning through a cigarette wears the holder

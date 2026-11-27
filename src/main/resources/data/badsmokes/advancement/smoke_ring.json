@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:first_drag",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:white_dye"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.smoke_ring.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.smoke_ring.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

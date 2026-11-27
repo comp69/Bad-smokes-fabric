@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:lit_joint"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.good_vibes.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.good_vibes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

@@ -101,10 +101,23 @@ public class TutorialTracker {
             case "gold"       -> has(player, ModItems.GOLD_LIGHTER);
             case "ashtray"    -> has(player, ModItems.ASHTRAY);
             case "holder"     -> has(player, ModItems.CIGARETTE_HOLDER);
+            case "rack"       -> has(player, ModItems.DRYING_RACK);
+            case "table"      -> has(player, ModItems.ROLLING_TABLE);
+            case "fire_cured" -> has(player, ModItems.FIRE_CURED_TOBACCO);
+            case "humidor"    -> has(player, ModItems.HUMIDOR);
+            case "pipe"       -> has(player, ModItems.PIPE);
+            case "gum"        -> has(player, ModItems.NICOTINE_GUM);
+            case "pass"       -> isSmokingNow(player);
+            case "cutter"     -> has(player, ModItems.CIGAR_CUTTER);
+            case "litter"     -> has(player, ModItems.BUTT);
+            case "vending"    -> has(player, ModItems.VENDING_MACHINE);
+            case "slots"      -> has(player, ModItems.SLOT_MACHINE) || has(player, ModItems.MACHINE_KEY);
+            case "cannabis"   -> has(player, ModItems.CANNABIS_SEEDS) || has(player, ModItems.CANNABIS_BUD);
+            case "joint"      -> has(player, ModItems.JOINT) || has(player, ModItems.LIT_JOINT);
             case "fire"       -> has(player, ModItems.LIGHTER)
                                 || has(player, ModItems.MATCHES)
                                 || has(player, ModItems.GOLD_LIGHTER);
-            case "light"      -> hasLit(player);
+            case "light"      -> hasLit(player) || pipeLit(player);
             case "smoke"      -> isSmokingNow(player);
             case "connoisseur" -> has(player, ModItems.CIGARETTE)
                                 && has(player, ModItems.PREMIUM_CIGARETTE)
@@ -131,6 +144,11 @@ public class TutorialTracker {
         }
         return player.getMainHandItem().getItem() instanceof LitSmokeItem
             || player.getOffhandItem().getItem() instanceof LitSmokeItem;
+    }
+
+    private static boolean pipeLit(ServerPlayer player) {
+        return com.badsmokes.item.PipeItem.isLit(player.getMainHandItem())
+            || com.badsmokes.item.PipeItem.isLit(player.getOffhandItem());
     }
 
     private static boolean isSmokingNow(ServerPlayer player) {

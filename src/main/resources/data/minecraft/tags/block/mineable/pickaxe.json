@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "badsmokes:ashtray",
+    "badsmokes:vending_machine",
+    "badsmokes:slot_machine"
+  ]
+}

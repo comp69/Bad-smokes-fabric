@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "badsmokes:wandering_trader/emerald_tobacco_seeds",
+    "badsmokes:wandering_trader/emerald_cigar",
+    "badsmokes:wandering_trader/emerald_cannabis_seeds"
+  ]
+}

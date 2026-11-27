@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:first_drag",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:lighter"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.got_a_light.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.got_a_light.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

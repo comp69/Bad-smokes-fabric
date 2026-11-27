@@ -23,8 +23,30 @@ import java.util.UUID;
  */
 public class ModPackets {
 
-    /** Gesture types, shared with the client action system. */
-    public enum Action { LIGHTER, MATCHES, PACK_DRAW, ASHTRAY, HOLDER_LOAD, HOLDER_SMOKE }
+    /**
+     * Gesture types, shared with the client action system. Append only: the
+     * ordinal is the wire format.
+     *   OFFER      arm held out (handing a smoke over, holding your lit one
+     *              out for someone, or dipping a smoke into a flame)
+     *   LEAN_IN    smoke to the lips, two little draws while it catches
+     *   ROLL       both hands working a roll on the rolling table
+     *   STUB_TRAY  pressing a smoke out in a placed ashtray
+     *   HAND_OUT   holding a smoke out to pass it (held until taken / timeout)
+     *   PASS_GIVE  letting go of it (or pulling it back), from the held-out pose
+     *   TAKE       reaching out and taking what someone is passing you
+     *   LIGHT_FOR  holding a lighter (cigar flag = matches) out to someone
+     *   COUGH      fist to the mouth, coughing (smoke blown in your face)
+     *   CUT        snipping the cap off a cigar with the cutter
+     *   VEND       coin into the vending machine, pressing the button
+     *   FLICK      flicking a finished butt away
+     *   GRIND      twisting the grinder
+     *   PULL       yanking the slot machine lever
+     *   KEY_TURN   turning a key in a lock (cigar flag = locking)
+     */
+    public enum Action { LIGHTER, MATCHES, PACK_DRAW, ASHTRAY, HOLDER_LOAD, HOLDER_SMOKE,
+                         OFFER, LEAN_IN, ROLL, STUB_TRAY,
+                         HAND_OUT, PASS_GIVE, TAKE, LIGHT_FOR, COUGH, CUT, VEND, FLICK, GRIND,
+                         PULL, KEY_TURN }
 
     private static final StreamCodec<RegistryFriendlyByteBuf, UUID> UUID_CODEC =
             StreamCodec.of(
@@ -103,7 +125,7 @@ public class ModPackets {
     public record ExhalePuffPayload(UUID playerId,
                                     double x, double y, double z,
                                     double lookX, double lookY, double lookZ,
-                                    boolean cigar) implements CustomPacketPayload {
+                                    boolean cigar, boolean ring) implements CustomPacketPayload {
         public static final CustomPacketPayload.Type<ExhalePuffPayload> TYPE =
                 new CustomPacketPayload.Type<>(
                         Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "exhale"));
@@ -117,12 +139,74 @@ public class ModPackets {
                         ByteBufCodecs.DOUBLE, ExhalePuffPayload::lookY,
                         ByteBufCodecs.DOUBLE, ExhalePuffPayload::lookZ,
                         ByteBufCodecs.BOOL, ExhalePuffPayload::cigar,
+                        ByteBufCodecs.BOOL, ExhalePuffPayload::ring,
                         ExhalePuffPayload::new);
 
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /**
+     * Server -> owning client: tolerance (0..100) and seconds since the last
+     * puff, for the habit meter and the guide's habit page.
+     */
+    public record HabitPayload(float tolerance, int secondsSinceSmoke, boolean addiction)
+            implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<HabitPayload> TYPE =
+                new CustomPacketPayload.Type<>(
+                        Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "habit"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, HabitPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.FLOAT, HabitPayload::tolerance,
+                        ByteBufCodecs.VAR_INT, HabitPayload::secondsSinceSmoke,
+                        ByteBufCodecs.BOOL, HabitPayload::addiction,
+                        HabitPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /**
+     * Client -> Server: the "pass" key was pressed. targetId is the entity
+     * id under the crosshair (-1 = nobody in particular).
+     */
+    public record PassKeyPayload(int targetId) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<PassKeyPayload> TYPE =
+                new CustomPacketPayload.Type<>(
+                        Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "pass_key"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, PassKeyPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.VAR_INT, PassKeyPayload::targetId,
+                        PassKeyPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client -> Server: effective state of the Blow Smoke Rings / Alternate Use keys. */
+    public record KeyStatePayload(boolean ring, boolean alt) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<KeyStatePayload> TYPE =
+                new CustomPacketPayload.Type<>(
+                        Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "key_state"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, KeyStatePayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.BOOL, KeyStatePayload::ring,
+                        ByteBufCodecs.BOOL, KeyStatePayload::alt,
+                        KeyStatePayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void initialize() {
+        PayloadTypeRegistry.serverboundPlay().register(
+                KeyStatePayload.TYPE, KeyStatePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(KeyStatePayload.TYPE,
+                (payload, context) -> KeyState.set(context.player(), payload.ring(), payload.alt()));
+        KeyState.register();
+        PayloadTypeRegistry.serverboundPlay().register(
+                PassKeyPayload.TYPE, PassKeyPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(PassKeyPayload.TYPE,
+                (payload, context) -> com.badsmokes.events.Sharing.onPassKey(
+                        context.player(), payload.targetId()));
+        PayloadTypeRegistry.clientboundPlay().register(
+                HabitPayload.TYPE, HabitPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(
                 ActionAnimPayload.TYPE, ActionAnimPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(
@@ -159,11 +243,15 @@ public class ModPackets {
     }
 
     /** Exhale burst for TRACKING players only (1.16.5 skipped the smoker). */
-    public static void sendExhale(ServerPlayer sp, Vec3 mouth, Vec3 look, boolean cigar) {
+    public static void sendExhale(ServerPlayer sp, Vec3 mouth, Vec3 look, boolean cigar, boolean ring) {
         ExhalePuffPayload payload = new ExhalePuffPayload(
-                sp.getUUID(), mouth.x, mouth.y, mouth.z, look.x, look.y, look.z, cigar);
+                sp.getUUID(), mouth.x, mouth.y, mouth.z, look.x, look.y, look.z, cigar, ring);
         for (ServerPlayer tracker : PlayerLookup.tracking(sp)) {
             ServerPlayNetworking.send(tracker, payload);
         }
+    }
+
+    public static void sendHabit(ServerPlayer sp, float tolerance, int secondsSinceSmoke, boolean addiction) {
+        ServerPlayNetworking.send(sp, new HabitPayload(tolerance, secondsSinceSmoke, addiction));
     }
 }

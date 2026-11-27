@@ -92,6 +92,32 @@ public class ModEffects {
         }
     }
 
+    // ── High (joints, brownies) ─────────────────────────────────────────────
+    /**
+     * Mellow: a little slower, slowly heals, and gives you the munchies
+     * (hunger drains faster). The client adds the colour wash and the
+     * random thoughts (HighScreenEffects).
+     */
+    public static class HighEffect extends MobEffect {
+        public HighEffect(MobEffectCategory category, int color) {
+            super(category, color);
+        }
+
+        @Override
+        public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+            if (entity.getHealth() < entity.getMaxHealth()) entity.heal(0.5f);
+            if (entity instanceof Player player) {
+                player.causeFoodExhaustion(0.6f * (amplifier + 1));
+            }
+            return true;
+        }
+
+        @Override
+        public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+            return duration % Math.max(40, 120 - amplifier * 30) == 0;
+        }
+    }
+
     // ── Registration (values == 1.16.5 ModEffects) ──────────────────────────
     public static final Holder<MobEffect> NICOTINE_BUZZ = Registry.registerForHolder(
             BuiltInRegistries.MOB_EFFECT,
@@ -116,6 +142,14 @@ public class ModEffects {
                     .addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "nicotine_withdrawal_damage"),
                             -1.0f, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> HIGH = Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT,
+            Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "high"),
+            new HighEffect(MobEffectCategory.NEUTRAL, 0x5CA83A)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED,
+                            Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "high_speed"),
+                            -0.06f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static void initialize() {
         // Triggers static init

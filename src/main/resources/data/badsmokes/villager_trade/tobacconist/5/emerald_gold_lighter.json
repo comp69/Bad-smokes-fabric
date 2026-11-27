@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "badsmokes:gold_lighter"
+  },
+  "max_uses": 3,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 24
+  },
+  "xp": 30
+}

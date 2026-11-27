@@ -1,0 +1,960 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "badsmokes:block/rolling_table"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_half"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cig_tube"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "filter": "true",
+        "roll": "0|1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_filter"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_half"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cigar_tube"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper_half"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_fine"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "paper",
+        "roll": "1",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half_fine"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1_fine"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2_fine"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half_fine"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "badsmokes:block/rolling_table",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_half",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cig_tube",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "filter": "true",
+        "roll": "0|1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_filter",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_half",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cigar_tube",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper_half",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_fine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "paper",
+        "roll": "1",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half_fine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1_fine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2_fine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half_fine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "badsmokes:block/rolling_table",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_half",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cig_tube",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "filter": "true",
+        "roll": "0|1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_filter",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_half",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cigar_tube",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper_half",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_fine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "paper",
+        "roll": "1",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half_fine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1_fine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2_fine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half_fine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "badsmokes:block/rolling_table",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_paper_half",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cig_tube",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "filter": "true",
+        "roll": "0|1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_filter",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_wrapper_half",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_cigar_tube",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "roll": "1",
+        "fine": "false",
+        "herb": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_herb_paper_half",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "tobacco": "1|2",
+        "roll": "0",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_fine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "paper",
+        "roll": "1",
+        "fine": "true",
+        "herb": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_paper_half_fine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "tobacco": "1",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper1_fine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "tobacco": "2",
+        "roll": "0",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper2_fine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "base": "wrapper",
+        "roll": "1",
+        "fine": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/table_tob_wrapper_half_fine",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "leaf": "badsmokes:block/rack_bud_fresh",
+    "particle": "badsmokes:block/rack_bud_fresh"
+  },
+  "elements": [
+    {
+      "from": [
+        10.5,
+        5.5,
+        8.1
+      ],
+      "to": [
+        13.0,
+        14,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf",
+          "uv": [
+            11,
+            0,
+            5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

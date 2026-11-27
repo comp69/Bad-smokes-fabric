@@ -4,7 +4,9 @@
   "package": "com.badsmokes.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "PlayerEntityDataMixin"
+    "PlayerEntityDataMixin",
+    "ServerPlayerRestoreMixin",
+    "ItemEntityButtMixin"
   ],
   "injectors": {
     "defaultRequire": 0

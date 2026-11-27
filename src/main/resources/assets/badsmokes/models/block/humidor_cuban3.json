@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "c": "badsmokes:block/table_cuban",
+    "particle": "badsmokes:block/table_cuban"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        1,
+        8.2
+      ],
+      "to": [
+        13,
+        2.4,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c"
+        },
+        "south": {
+          "texture": "#c"
+        },
+        "east": {
+          "texture": "#c"
+        },
+        "west": {
+          "texture": "#c"
+        },
+        "up": {
+          "texture": "#c"
+        },
+        "down": {
+          "texture": "#c"
+        }
+      }
+    }
+  ]
+}

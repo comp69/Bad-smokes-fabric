@@ -1,0 +1,30 @@
+{
+  "parent": "badsmokes:hang_em_high",
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "badsmokes:fire_cured_tobacco"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:fire_cured_tobacco"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.smoked_out.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.smoked_out.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

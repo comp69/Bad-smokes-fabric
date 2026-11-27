@@ -28,6 +28,10 @@ public class BadSmokesClient implements ClientModInitializer {
 
         // Guide keybind + toast overlay
         GuideKey.register();
+        com.badsmokes.client.gui.HabitHud.register();
+        com.badsmokes.client.anim.SmokeRingParticle.registerProvider();
+        com.badsmokes.client.gui.HighScreenEffects.register();
+        com.badsmokes.client.anim.VillagerSmoking.register();
         TutorialToast.register();
 
         // NOTE: SmokingScreenEffects (the 1.16.5 edge vignette + exhale haze)
@@ -47,16 +51,32 @@ public class BadSmokesClient implements ClientModInitializer {
 
             // 1.16.5 SmokeParticleHandler (local player only)
             SmokeParticles.tick(mc);
+
+            // Gesture-timed effects (flame catching, ember crushed out)
+            com.badsmokes.client.anim.GestureEffects.tick(mc);
         });
 
         // Drop animation state on disconnect (== 1.16.5 clear())
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
-                SmokingAnimState.clear());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            SmokingAnimState.clear();
+            com.badsmokes.client.gui.HabitHud.reset();
+        });
 
         // Tooltips
         ItemTooltipCallback.EVENT.register((stack, context, type, tooltip) -> {
+            if (stack.has(ModComponents.LOCK_ID)) {
+                tooltip.add(Component.translatable("tooltip.badsmokes.lock_id",
+                        stack.get(ModComponents.LOCK_ID)).withStyle(ChatFormatting.GOLD));
+            }
+            if (stack.is(ModItems.CIGAR) || stack.is(ModItems.CUBAN_CIGAR)) {
+                boolean cut = stack.getOrDefault(ModComponents.CUT, false);
+                tooltip.add(Component.translatable(cut ? "tooltip.badsmokes.cigar.cut"
+                        : "tooltip.badsmokes.cigar.uncut")
+                        .withStyle(cut ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+            }
             if (stack.is(ModItems.LIT_CIGARETTE) || stack.is(ModItems.LIT_PREMIUM_CIGARETTE)
-                    || stack.is(ModItems.LIT_CIGAR) || stack.is(ModItems.LIT_CUBAN_CIGAR)) {
+                    || stack.is(ModItems.LIT_CIGAR) || stack.is(ModItems.LIT_CUBAN_CIGAR)
+                    || stack.is(ModItems.LIT_JOINT)) {
                 int max = ModItems.maxPuffs(stack.getItem());
                 int left = stack.getOrDefault(ModComponents.PUFFS_LEFT, max);
                 boolean smoking = stack.getOrDefault(ModComponents.IS_SMOKING, false);
@@ -65,6 +85,19 @@ public class BadSmokesClient implements ClientModInitializer {
                 if (smoking) {
                     tooltip.add(Component.literal("♨ Smoking...")
                             .withStyle(ChatFormatting.GOLD));
+                }
+            }
+            if (stack.is(ModItems.PIPE)) {
+                String state = com.badsmokes.item.PipeItem.isLit(stack) ? "lit"
+                        : com.badsmokes.item.PipeItem.isPacked(stack) ? "packed" : "empty";
+                tooltip.add(Component.translatable("tooltip.badsmokes.pipe." + state,
+                                stack.getOrDefault(ModComponents.PUFFS_LEFT, 0))
+                        .withStyle(state.equals("lit") ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+            }
+            String hint = usageHint(stack);
+            if (hint != null) {
+                for (String line : Component.translatable(hint).getString().split("\n")) {
+                    tooltip.add(Component.literal(line).withStyle(ChatFormatting.DARK_GRAY));
                 }
             }
             if (stack.is(ModItems.CIGARETTE_HOLDER)
@@ -78,6 +111,38 @@ public class BadSmokesClient implements ClientModInitializer {
         if (DUMP_HAND_RENDERER_METHODS) {
             dumpHandRendererMethods();
         }
+    }
+
+    /** Short "how do I use this" lines for the items that work differently. */
+    private static String usageHint(net.minecraft.world.item.ItemStack stack) {
+        if (stack.is(ModItems.DRYING_RACK)) return "tooltip.badsmokes.drying_rack";
+        if (stack.is(ModItems.ROLLING_TABLE)) return "tooltip.badsmokes.rolling_table";
+        if (stack.is(ModItems.HUMIDOR)) return "tooltip.badsmokes.humidor";
+        if (stack.is(ModItems.ASHTRAY)) return "tooltip.badsmokes.ashtray";
+        if (stack.is(ModItems.PIPE)) return "tooltip.badsmokes.pipe";
+        if (stack.is(ModItems.NICOTINE_GUM)) return "tooltip.badsmokes.nicotine_gum";
+        if (stack.is(ModItems.FIRE_CURED_TOBACCO)) return "tooltip.badsmokes.fire_cured_tobacco";
+        if (stack.is(ModItems.DRIED_TOBACCO)) return "tooltip.badsmokes.dried_tobacco";
+        if (stack.is(ModItems.TOBACCO_LEAF)) return "tooltip.badsmokes.tobacco_leaf";
+        if (stack.is(ModItems.CIGAR_CUTTER)) return "tooltip.badsmokes.cigar_cutter";
+        if (stack.is(ModItems.SLOT_MACHINE)) return "tooltip.badsmokes.slot_machine";
+        if (stack.is(ModItems.MACHINE_KEY)) return "tooltip.badsmokes.machine_key";
+        if (stack.is(ModItems.GRINDER)) return "tooltip.badsmokes.grinder";
+        if (stack.is(ModItems.VENDING_MACHINE)) return "tooltip.badsmokes.vending_machine";
+        if (stack.is(ModItems.BUTT)) return "tooltip.badsmokes.butt";
+        if (stack.is(ModItems.CANNABIS_BUD)) return "tooltip.badsmokes.cannabis_bud";
+        if (stack.is(ModItems.DRIED_CANNABIS)) return "tooltip.badsmokes.dried_cannabis";
+        if (stack.is(ModItems.GROUND_CANNABIS)) return "tooltip.badsmokes.ground_cannabis";
+        if (stack.is(ModItems.JOINT)) return "tooltip.badsmokes.joint";
+        if (stack.is(ModItems.CANNABIS_BROWNIE)) return "tooltip.badsmokes.cannabis_brownie";
+        if (stack.is(ModItems.CIGARETTE) || stack.is(ModItems.PREMIUM_CIGARETTE)
+                || stack.is(ModItems.LIT_CIGARETTE) || stack.is(ModItems.LIT_PREMIUM_CIGARETTE)
+                || stack.is(ModItems.CIGAR) || stack.is(ModItems.CUBAN_CIGAR)
+                || stack.is(ModItems.LIT_CIGAR) || stack.is(ModItems.LIT_CUBAN_CIGAR)
+                || stack.is(ModItems.LIT_JOINT)) {
+            return "tooltip.badsmokes.pass";
+        }
+        return null;
     }
 
     /**

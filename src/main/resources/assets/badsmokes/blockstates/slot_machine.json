@@ -1,0 +1,897 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_machine"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lever": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_up"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lever": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_down"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "locked": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "locked": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r1": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r1": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r1": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r1": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r1": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r1": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r2": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r2": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r2": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r2": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r2": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r2": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r3": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r3": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r3": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r3": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r3": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "r3": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_machine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lever": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_up",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lever": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_down",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "locked": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "locked": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r1": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r1": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r1": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r1": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r1": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r1": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r2": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r2": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r2": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r2": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r2": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r2": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r3": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r3": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r3": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r3": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r3": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "r3": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_machine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lever": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_up",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lever": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_down",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "locked": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "locked": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r1": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r1": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r1": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r1": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r1": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r1": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r2": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r2": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r2": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r2": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r2": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r2": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r3": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r3": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r3": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r3": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r3": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "r3": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_machine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lever": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_up",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lever": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lever_down",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "locked": "true"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "locked": "false"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_lamp_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r1": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r1": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r1": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r1": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r1": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r1": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel1_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r2": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r2": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r2": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r2": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r2": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r2": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel2_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r3": "0"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r3": "1"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r3": "2"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r3": "3"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r3": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "r3": "5"
+      },
+      "apply": {
+        "model": "badsmokes:block/slot_reel3_5",
+        "y": 270
+      }
+    }
+  ]
+}

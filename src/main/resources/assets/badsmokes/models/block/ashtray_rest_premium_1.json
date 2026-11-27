@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "s": "badsmokes:block/ashtray_strip_premium",
+    "e": "badsmokes:block/ember_end",
+    "particle": "badsmokes:block/ashtray_strip_premium"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        2.5,
+        7.6
+      ],
+      "to": [
+        5.883333333333333,
+        3.3,
+        8.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#s",
+          "uv": [
+            0,
+            1,
+            10.133333333333333,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            0,
+            6,
+            10.133333333333333,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#s",
+          "uv": [
+            10.133333333333333,
+            6,
+            0,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            0,
+            12,
+            10.133333333333333,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            0.5,
+            7,
+            1.5,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#e",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

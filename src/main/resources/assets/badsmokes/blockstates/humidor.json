@@ -1,0 +1,383 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "1|2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "1|2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cigars": "4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "1|2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "1|2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cigars": "4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "1|2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "1|2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cigars": "4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "1|2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "1|2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "2|3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "2|3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "3|4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "3|4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "4",
+        "age": "0|1|2|3"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cigar4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cigars": "4",
+        "age": "4"
+      },
+      "apply": {
+        "model": "badsmokes:block/humidor_cuban4",
+        "y": 270
+      }
+    }
+  ]
+}

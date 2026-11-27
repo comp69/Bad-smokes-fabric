@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    "IxI"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "x": "minecraft:shears"
+  },
+  "result": {
+    "id": "badsmokes:cigar_cutter",
+    "count": 1
+  }
+}

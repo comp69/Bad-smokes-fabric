@@ -1,0 +1,28 @@
+{
+  "textures": {
+    "p": "badsmokes:block/table_paper",
+    "particle": "badsmokes:block/table_paper"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        16,
+        5
+      ],
+      "to": [
+        12,
+        16.05,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#p"
+        },
+        "down": {
+          "texture": "#p"
+        }
+      }
+    }
+  ]
+}

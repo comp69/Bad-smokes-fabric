@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "s": "badsmokes:block/slot_sym_diamond",
+    "particle": "badsmokes:block/slot_sym_diamond"
+  },
+  "elements": [
+    {
+      "from": [
+        3.2,
+        8,
+        2.6
+      ],
+      "to": [
+        6.2,
+        12,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

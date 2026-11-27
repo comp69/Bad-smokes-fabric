@@ -5,9 +5,11 @@ import com.badsmokes.net.ModPackets;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Stub out a lit cigarette / cigar early.
@@ -21,14 +23,28 @@ import net.minecraft.world.level.Level;
  * made the cigarette vanish the moment the animation STARTED. Deferring
  * destruction to the end of the gesture is what you actually want and is
  * what the pre-port Fabric code did — restored here.
+ *
+ * It is also a block item: right-clicking a block with it places an ashtray
+ * (see AshtrayBlock) — unless a lit smoke is in your off hand, in which case
+ * you stub it out as before, wherever you happen to be looking.
  */
-public class AshtrayItem extends Item {
+public class AshtrayItem extends BlockItem {
 
     /** Must match the ASHTRAY action length (ticks) in SmokingAnimState. */
     public static final int STUB_TICKS = 32;
 
-    public AshtrayItem(Properties properties) {
-        super(properties);
+    public AshtrayItem(Block block, Properties properties) {
+        super(block, properties);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player != null && context.getHand() == InteractionHand.MAIN_HAND
+                && player.getOffhandItem().getItem() instanceof LitSmokeItem) {
+            return use(context.getLevel(), player, InteractionHand.MAIN_HAND);
+        }
+        return super.useOn(context);
     }
 
     @Override
@@ -58,6 +74,7 @@ public class AshtrayItem extends Item {
             offhand.set(ModComponents.STUB_TICKS, STUB_TICKS);
         }
 
-        return InteractionResult.SUCCESS;
+        // CONSUME = no vanilla arm swing; the stubbing gesture owns the hand
+        return InteractionResult.CONSUME;
     }
 }

@@ -1,0 +1,30 @@
+{
+  "parent": "badsmokes:hand_rolled",
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "badsmokes:cuban_cigar"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:cuban_cigar"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.aged_to_perfection.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.aged_to_perfection.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

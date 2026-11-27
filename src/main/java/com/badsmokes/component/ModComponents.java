@@ -65,6 +65,34 @@ public class ModComponents {
                     .networkSynchronized(ByteBufCodecs.BOOL)
                     .build());
 
+    /** Pipe: the packed bowl has been lit. */
+    public static final DataComponentType<Boolean> PIPE_LIT = register("pipe_lit",
+            DataComponentType.<Boolean>builder()
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL)
+                    .build());
+
+    /** Pipe: packed with fire-cured tobacco (stronger, more puffs). */
+    public static final DataComponentType<Boolean> PIPE_FINE = register("pipe_fine",
+            DataComponentType.<Boolean>builder()
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL)
+                    .build());
+
+    /** Cigar: the cap has been cut off with a Cigar Cutter (needed to light it). */
+    public static final DataComponentType<Boolean> CUT = register("cut",
+            DataComponentType.<Boolean>builder()
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL)
+                    .build());
+
+    /** Slot machine + its key: the number that pairs them. */
+    public static final DataComponentType<Integer> LOCK_ID = register("lock_id",
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
     private static <T> DataComponentType<T> register(String name, DataComponentType<T> type) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
                 Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, name), type);

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:slime_ball",
+    "badsmokes:dried_tobacco"
+  ],
+  "result": {
+    "id": "badsmokes:nicotine_gum",
+    "count": 4
+  }
+}

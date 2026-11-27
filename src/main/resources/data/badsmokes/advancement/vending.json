@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:vending_machine"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.vending.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.vending.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

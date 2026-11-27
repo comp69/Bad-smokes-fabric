@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:got_a_light",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:lit_joint"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.puff_puff_pass.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.puff_puff_pass.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

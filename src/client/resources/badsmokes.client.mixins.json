@@ -8,7 +8,10 @@
     "PlayerRendererUpdateStateMixin",
     "PlayerModelSmokeMixin",
     "ItemInHandRendererMixin",
-    "ItemInHandLayerSmokeMixin"
+    "ItemInHandLayerSmokeMixin",
+    "VillagerRenderStateMixin",
+    "VillagerRendererSmokeMixin",
+    "VillagerModelSmokeMixin"
   ],
   "injectors": {
     "defaultRequire": 0

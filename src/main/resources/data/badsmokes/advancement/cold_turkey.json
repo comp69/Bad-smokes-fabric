@@ -1,0 +1,23 @@
+{
+  "parent": "badsmokes:first_drag",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "badsmokes:nicotine_gum"
+    },
+    "title": {
+      "translate": "advancements.badsmokes.cold_turkey.title"
+    },
+    "description": {
+      "translate": "advancements.badsmokes.cold_turkey.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

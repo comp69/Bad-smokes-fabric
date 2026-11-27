@@ -44,7 +44,7 @@ public final class TutorialToast {
 
     private static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) return;
+        if (mc.player == null || mc.gui.hud.isHidden()) return;
 
         long now = Util.getMillis();
         if (active == null && !pending.isEmpty()) {

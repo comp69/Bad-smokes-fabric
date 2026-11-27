@@ -74,7 +74,7 @@ public class CigarCutterItem extends Item {
         one.set(ModComponents.CUT, true);
         ItemStack rest = off.copyWithCount(off.getCount() - 1);
         player.setItemInHand(InteractionHand.OFF_HAND, one);
-        if (!rest.isEmpty() && !player.getInventory().add(rest)) player.drop(rest, false);
+        if (!rest.isEmpty() && !player.getInventory().add(rest)) player.drop(rest, false, net.minecraft.util.Prediction.SERVER_ONLY);
         cutter.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 
         ServerLevel level = player.level();

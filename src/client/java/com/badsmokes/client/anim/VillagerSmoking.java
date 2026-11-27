@@ -128,7 +128,7 @@ public final class VillagerSmoking {
 
     public static void register() {
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
-            if (type == EntityType.VILLAGER && renderer instanceof VillagerRenderer vr) {
+            if (type == net.minecraft.world.entity.EntityTypes.VILLAGER && renderer instanceof VillagerRenderer vr) {
                 helper.register(new Layer(vr));
             }
         });

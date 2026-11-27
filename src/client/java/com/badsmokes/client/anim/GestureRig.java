@@ -93,7 +93,7 @@ public final class GestureRig {
      */
     public static Vec3 viewToWorld(Vector3f v) {
         Minecraft mc = Minecraft.getInstance();
-        Camera cam = mc.gameRenderer.getMainCamera();
+        Camera cam = mc.gameRenderer.mainCamera();
         double worldFov = mc.options.fov().get();
         double k = Math.tan(Math.toRadians(worldFov) / 2.0) / Math.tan(Math.toRadians(70.0) / 2.0);
         Vector3f q = new Vector3f((float) (v.x * k), (float) (v.y * k), v.z);

@@ -68,7 +68,7 @@ public class GrinderItem extends Item {
         if (!off.is(ModItems.DRIED_CANNABIS) || !(grinder.getItem() instanceof GrinderItem)) return;
         off.shrink(1);
         ItemStack out = new ItemStack(ModItems.GROUND_CANNABIS, 2);
-        if (!player.getInventory().add(out)) player.drop(out, false);
+        if (!player.getInventory().add(out)) player.drop(out, false, net.minecraft.util.Prediction.SERVER_ONLY);
         grinder.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         ServerLevel level = player.level();
         Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(0.5)).add(0, -0.4, 0);

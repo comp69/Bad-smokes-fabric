@@ -5,7 +5,6 @@ import com.badsmokes.habit.Habit;
 import com.badsmokes.item.LitSmokeItem;
 import com.badsmokes.item.ModItems;
 import com.badsmokes.net.ModPackets;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -49,7 +48,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class AshtrayBlock extends Block {
 
-    public static final MapCodec<AshtrayBlock> CODEC = simpleCodec(AshtrayBlock::new);
 
     public enum Kind implements StringRepresentable {
         NONE("none"), CIGARETTE("cigarette"), PREMIUM("premium"), CIGAR("cigar"), CUBAN("cuban");
@@ -110,8 +108,6 @@ public class AshtrayBlock extends Block {
         registerDefaultState(s);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {

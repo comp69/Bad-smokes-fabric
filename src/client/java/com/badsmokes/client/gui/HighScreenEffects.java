@@ -50,7 +50,7 @@ public final class HighScreenEffects {
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) return;
+        if (mc.player == null || mc.gui.hud.isHidden()) return;
         MobEffectInstance high = mc.player.getEffect(ModEffects.HIGH);
         float target = 0f;
         if (high != null) {

@@ -2,7 +2,6 @@ package com.badsmokes.block;
 
 import com.badsmokes.habit.ModAdvancements;
 import com.badsmokes.item.ModItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,7 +35,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ButtLitterBlock extends Block {
 
-    public static final MapCodec<ButtLitterBlock> CODEC = simpleCodec(ButtLitterBlock::new);
     public static final IntegerProperty BUTTS = IntegerProperty.create("butts", 1, 4);
 
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 1, 14);
@@ -46,8 +44,6 @@ public class ButtLitterBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(BUTTS, 1));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
@@ -106,7 +102,7 @@ public class ButtLitterBlock extends Block {
             ServerLevel sl = (ServerLevel) level;
             sl.removeBlock(pos, false);
             BlockHelp.give(player, sl, pos, new ItemStack(ModItems.BUTT, n));
-            ExperienceOrb.award(sl, pos.getCenter(), n);
+            ExperienceOrb.award(sl, net.minecraft.world.phys.Vec3.atCenterOf(pos), n);
             sl.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 0.6f, 1.3f);
             sl.sendParticles(ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5,
                     6, 0.2, 0.02, 0.2, 0.0);
@@ -120,7 +116,7 @@ public class ButtLitterBlock extends Block {
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide() && !player.isCreative()) {
             // breaking it counts as sweeping too (the loot table drops the butts)
-            ExperienceOrb.award((ServerLevel) level, pos.getCenter(), state.getValue(BUTTS));
+            ExperienceOrb.award((ServerLevel) level, net.minecraft.world.phys.Vec3.atCenterOf(pos), state.getValue(BUTTS));
             ModAdvancements.award(player, "clean_streets");
         }
         return super.playerWillDestroy(level, pos, state, player);

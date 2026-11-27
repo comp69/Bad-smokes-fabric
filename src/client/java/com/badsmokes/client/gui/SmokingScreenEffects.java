@@ -39,7 +39,7 @@ public final class SmokingScreenEffects {
 
     private static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) return;
+        if (mc.player == null || mc.gui.hud.isHidden()) return;
 
         SmokingAnimState.Data data = SmokingAnimState.get(mc.player.getUUID());
         if (data == null) {

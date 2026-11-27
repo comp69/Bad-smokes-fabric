@@ -163,7 +163,7 @@ public class BadSmokesClient implements ClientModInitializer {
      */
     private static void dumpHandRendererMethods() {
         try {
-            Class<?> cls = net.minecraft.client.renderer.ItemInHandRenderer.class;
+            Class<?> cls = net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer.class;
             BadSmokes.LOGGER.info("[Bad Smokes] ==== ItemInHandRenderer methods ====");
             for (Method m : cls.getDeclaredMethods()) {
                 StringBuilder sb = new StringBuilder();

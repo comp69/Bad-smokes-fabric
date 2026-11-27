@@ -42,7 +42,7 @@ public class CigarettePackItem extends Item {
             // Draw a cigarette
             ItemStack cigarette = new ItemStack(ModItems.CIGARETTE);
             if (!player.getInventory().add(cigarette)) {
-                player.drop(cigarette, false);
+                player.drop(cigarette, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
 
             // Damage the pack (reduce cigarettes)

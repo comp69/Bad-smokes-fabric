@@ -7,7 +7,6 @@ import com.badsmokes.item.ModItems;
 import com.badsmokes.item.SlotMachineItem;
 import com.badsmokes.net.KeyState;
 import com.badsmokes.net.ModPackets;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -65,7 +64,6 @@ import java.util.Map;
  */
 public class SlotMachineBlock extends BaseEntityBlock {
 
-    public static final MapCodec<SlotMachineBlock> CODEC = simpleCodec(SlotMachineBlock::new);
 
     public static final int SYMBOLS = 6;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -88,8 +86,6 @@ public class SlotMachineBlock extends BaseEntityBlock {
                 .setValue(R1, 3).setValue(R2, 3).setValue(R3, 3));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {

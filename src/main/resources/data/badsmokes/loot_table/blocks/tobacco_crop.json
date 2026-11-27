@@ -10,13 +10,13 @@
             {
               "type": "minecraft:item",
               "name": "badsmokes:tobacco_leaf",
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "badsmokes:tobacco_crop",
-                  "properties": { "age": "7" }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "badsmokes:tobacco_crop",
+                "state": {
+                  "age": "7"
                 }
-              ]
+              }
             },
             {
               "type": "minecraft:item",
@@ -32,39 +32,46 @@
         {
           "type": "minecraft:item",
           "name": "badsmokes:tobacco_seeds",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:apply_bonus",
+              "type": "minecraft:apply_bonus",
               "enchantment": "minecraft:fortune",
               "formula": "minecraft:binomial_with_bonus_count",
-              "parameters": { "extra": 3, "probability": 0.5714286 }
+              "parameters": {
+                "extra": 3,
+                "probability": 0.5714286
+              }
             },
             {
-              "function": "minecraft:limit_count",
-              "limit": { "min": 0, "max": 3 }
+              "type": "minecraft:limit_count",
+              "limit": {
+                "min": 0,
+                "max": 3
+              }
             }
           ]
         },
         {
           "type": "minecraft:item",
           "name": "badsmokes:tobacco_leaf",
-          "functions": [
-            {
-              "function": "minecraft:apply_bonus",
-              "enchantment": "minecraft:fortune",
-              "formula": "minecraft:binomial_with_bonus_count",
-              "parameters": { "extra": 3, "probability": 0.5714286 }
+          "modifier": {
+            "type": "minecraft:apply_bonus",
+            "enchantment": "minecraft:fortune",
+            "formula": "minecraft:binomial_with_bonus_count",
+            "parameters": {
+              "extra": 3,
+              "probability": 0.5714286
             }
-          ]
+          }
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "badsmokes:tobacco_crop",
-          "properties": { "age": "7" }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "badsmokes:tobacco_crop",
+        "state": {
+          "age": "7"
         }
-      ]
+      }
     }
   ]
 }

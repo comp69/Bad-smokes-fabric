@@ -2,7 +2,6 @@ package com.badsmokes.block;
 
 import com.badsmokes.habit.ModAdvancements;
 import com.badsmokes.item.ModItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -46,7 +45,6 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class RollingTableBlock extends Block {
 
-    public static final MapCodec<RollingTableBlock> CODEC = simpleCodec(RollingTableBlock::new);
 
     public enum Base implements StringRepresentable {
         NONE("none"), PAPER("paper"), WRAPPER("wrapper");
@@ -73,8 +71,6 @@ public class RollingTableBlock extends Block {
                 .setValue(FILTER, false).setValue(ROLL, 0).setValue(HERB, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {

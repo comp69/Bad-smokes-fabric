@@ -56,7 +56,7 @@ public class ModBlocks {
     public static final Block BUTT_LITTER = register("butt_litter", ButtLitterBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instabreak()
                     .sound(SoundType.MOSS_CARPET).noOcclusion().noCollision().replaceable()
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
     public static final Block SLOT_MACHINE = register("slot_machine", SlotMachineBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(4.0f, 1200.0f)

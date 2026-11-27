@@ -255,7 +255,7 @@ public class ModItems {
         ItemStack spares = held.copyWithCount(held.getCount() - 1);
         player.setItemInHand(hand, newLit(lit));
         if (!spares.isEmpty() && !player.getInventory().add(spares)) {
-            player.drop(spares, false);
+            player.drop(spares, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return true;
     }

@@ -7,7 +7,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -22,7 +24,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
@@ -46,7 +47,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *   - renderItem arg: show the UNLIT item until the flame actually catches,
  *     and once the ember is crushed out in the ashtray.
  */
-@Mixin(ItemInHandRenderer.class)
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class ItemInHandRendererMixin {
 
     // ── Smoking-cycle pose (1.16.5 SmokingFirstPersonRenderer, 26.1.2 tuned)
@@ -80,23 +81,17 @@ public abstract class ItemInHandRendererMixin {
     private static final float FLICK_ROLL_DEG  = 3.0f;
 
     private static final String BADSMOKES$ARM_TRANSFORM =
-            "Lnet/minecraft/client/renderer/ItemInHandRenderer;applyItemArmTransform"
+            "Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;applyItemArmTransform"
             + "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V";
-    private static final String BADSMOKES$RENDER_ITEM =
-            "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem"
-            + "(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;"
-            + "Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;"
-            + "Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V";
 
-    @Shadow private float mainHandHeight;
-    @Shadow private float oMainHandHeight;
-    @Shadow private float offHandHeight;
-    @Shadow private float oOffHandHeight;
+    // 26.3: the hands are drawn from render states; equip heights live here
+    @Unique private FirstPersonHandsAndItemsRenderState badsmokes$hs;
+    @Unique private PlayerRenderState badsmokes$ps;
 
     @Shadow
-    protected abstract void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector collector,
-                                            int light, float equippedProgress, float swingProgress,
-                                            HumanoidArm arm);
+    private void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector collector,
+                                 int light, float equippedProgress, float swingProgress,
+                                 HumanoidArm arm, PlayerRenderState playerState) {}
 
     // NOTE: no field initializer here - Mixin does not reliably run
     // initializers of @Unique fields, which left this null (crash on first
@@ -108,18 +103,21 @@ public abstract class ItemInHandRendererMixin {
         if (badsmokes$frame == null) badsmokes$frame = new FpRig.Frame();
         return badsmokes$frame;
     }
-    @Unique private ItemStack badsmokes$swapTo = null;
     @Unique private static boolean badsmokes$logged = false;
 
     // ═══════════════════════════════════════════════════════════════════════
     //  HEAD: bare catching arm / hidden butt
     // ═══════════════════════════════════════════════════════════════════════
-    @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
-    private void badsmokes$head(AbstractClientPlayer player, float partialTicks, float pitch,
+    @Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
+    private void badsmokes$head(PlayerRenderState ps, FirstPersonHandsAndItemsRenderState hs,
+                                float partialTicks, float pitch,
                                 InteractionHand hand, float swingProgress, ItemStack stack,
                                 float equipProgress, PoseStack poseStack,
                                 SubmitNodeCollector collector, int light, CallbackInfo ci) {
-        badsmokes$swapTo = null;
+        AbstractClientPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+        badsmokes$hs = hs;
+        badsmokes$ps = ps;
         SmokingAnimState.Data d = SmokingAnimState.get(player.getUUID());
         if (d == null) return;
 
@@ -148,7 +146,7 @@ public abstract class ItemInHandRendererMixin {
                 poseStack.pushPose();
                 poseStack.mulPose(new Matrix4f(f.act));
                 renderPlayerArm(poseStack, collector, light, 0f, 0f,
-                        side > 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT);
+                        side > 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT, ps);
                 poseStack.popPose();
                 ci.cancel();
             }
@@ -162,7 +160,7 @@ public abstract class ItemInHandRendererMixin {
             poseStack.pushPose();
             poseStack.mulPose(new Matrix4f(f.sup));
             renderPlayerArm(poseStack, collector, light, 0f, 0f,
-                    side > 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT);
+                    side > 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT, ps);
             poseStack.popPose();
             ci.cancel();
         }
@@ -171,13 +169,18 @@ public abstract class ItemInHandRendererMixin {
     // ═══════════════════════════════════════════════════════════════════════
     //  After applyItemArmTransform: the actual poses
     // ═══════════════════════════════════════════════════════════════════════
-    @Inject(method = "renderArmWithItem",
+    @Inject(method = "submitArmWithItem",
             at = @At(value = "INVOKE", target = BADSMOKES$ARM_TRANSFORM, shift = At.Shift.AFTER),
             require = 0)
-    private void badsmokes$pose(AbstractClientPlayer player, float partialTicks, float pitch,
+    private void badsmokes$pose(PlayerRenderState ps, FirstPersonHandsAndItemsRenderState hs,
+                                float partialTicks, float pitch,
                                 InteractionHand hand, float swingProgress, ItemStack stack,
                                 float equipProgress, PoseStack poseStack,
                                 SubmitNodeCollector collector, int light, CallbackInfo ci) {
+        AbstractClientPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+        badsmokes$hs = hs;
+        badsmokes$ps = ps;
         if (!badsmokes$logged) {
             badsmokes$logged = true;
             com.badsmokes.BadSmokes.LOGGER.info("[Bad Smokes] first person pose hook ACTIVE");
@@ -185,13 +188,20 @@ public abstract class ItemInHandRendererMixin {
         badsmokes$apply(player, hand, stack, equipProgress, poseStack, collector, light);
     }
 
-    /** Swap in the unlit look while the gesture says so. */
-    @ModifyArg(method = "renderArmWithItem",
-            at = @At(value = "INVOKE", target = BADSMOKES$RENDER_ITEM), index = 1, require = 0)
-    private ItemStack badsmokes$swapStack(ItemStack stack) {
-        ItemStack swap = badsmokes$swapTo;
-        badsmokes$swapTo = null;
-        return swap != null ? swap : stack;
+    /**
+     * Show the UNLIT look while the gesture says so. 26.3 draws the hand
+     * item from a render state resolved before this method runs, so that
+     * state is re-resolved for this frame (the next frame re-extracts it).
+     */
+    @Unique
+    private void badsmokes$showUnlit(AbstractClientPlayer player, InteractionHand hand, int side, ItemStack stack) {
+        ItemStack unlit = GestureRig.unlitLook(stack);
+        if (unlit == stack || badsmokes$hs == null) return;
+        net.minecraft.client.renderer.item.ItemStackRenderState state = hand == InteractionHand.MAIN_HAND
+                ? badsmokes$hs.mainHandRenderState : badsmokes$hs.offHandRenderState;
+        Minecraft.getInstance().getItemModelResolver().updateForLiving(state, unlit,
+                side > 0 ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND,
+                player);
     }
 
     @Unique
@@ -199,9 +209,10 @@ public abstract class ItemInHandRendererMixin {
                                       InteractionHand hand, float thisEquip, float pt) {
         if (d.action == SmokingAnimState.Action.NONE) return false;
         InteractionHand act = GestureRig.actingHand(d);
-        float otherEquip = 1f - (hand == InteractionHand.MAIN_HAND
-                ? Mth.lerp(pt, oOffHandHeight, offHandHeight)
-                : Mth.lerp(pt, oMainHandHeight, mainHandHeight));
+        FirstPersonHandsAndItemsRenderState hs = badsmokes$hs;
+        float otherEquip = hs == null ? 0f : 1f - (hand == InteractionHand.MAIN_HAND
+                ? Mth.lerp(pt, hs.oldOffHandHeight, hs.offHandHeight)
+                : Mth.lerp(pt, hs.oldMainHandHeight, hs.mainHandHeight));
         float aEq = hand == act ? thisEquip : otherEquip;
         float sEq = hand == act ? otherEquip : thisEquip;
         return GestureRig.evaluate(player, d, pt, aEq, sEq, badsmokes$frame());
@@ -225,10 +236,10 @@ public abstract class ItemInHandRendererMixin {
             if (hand == GestureRig.actingHand(d)) {
                 if (g.propOn) badsmokes$prop(player, d, side, equipProgress, g, poseStack, collector, light);
                 poseStack.mulPose(new Matrix4f(g.act));
-                if (!g.actLit) badsmokes$swapTo = GestureRig.unlitLook(stack);
+                if (!g.actLit) badsmokes$showUnlit(player, hand, side, stack);
             } else {
                 poseStack.mulPose(new Matrix4f(g.sup));
-                if (!g.supLit) badsmokes$swapTo = GestureRig.unlitLook(stack);
+                if (!g.supLit) badsmokes$showUnlit(player, hand, side, stack);
             }
             return;
         }
@@ -271,16 +282,16 @@ public abstract class ItemInHandRendererMixin {
                             : d.cigar ? CIGAR_FP_EXTRA_ROLL_DEG : 0f;
 
             poseStack.translate(dx + swX * f, dy + swY, dz);
-            if (extraRoll != 0f) poseStack.mulPose(Axis.ZP.rotationDegrees(extraRoll * f * r));
-            poseStack.mulPose(Axis.XP.rotationDegrees(rotPitch));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(rotRoll + swRoll * f));
+            if (extraRoll != 0f) poseStack.rotate(Axis.ZP.rotationDegrees(extraRoll * f * r));
+            poseStack.rotate(Axis.XP.rotationDegrees(rotPitch));
+            poseStack.rotate(Axis.ZP.rotationDegrees(rotRoll + swRoll * f));
             return;
         }
 
         if (matched && (live > 0.0005f || p.flick != 0f)) {
             poseStack.translate(swX * f, swY - FLICK_Y * p.flick, 0f);
-            poseStack.mulPose(Axis.XP.rotationDegrees(FLICK_PITCH_DEG * p.flick));
-            poseStack.mulPose(Axis.ZP.rotationDegrees((swRoll + FLICK_ROLL_DEG * p.flick) * f));
+            poseStack.rotate(Axis.XP.rotationDegrees(FLICK_PITCH_DEG * p.flick));
+            poseStack.rotate(Axis.ZP.rotationDegrees((swRoll + FLICK_ROLL_DEG * p.flick) * f));
         }
     }
 

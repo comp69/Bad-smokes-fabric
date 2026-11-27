@@ -197,7 +197,7 @@ public abstract class ItemInHandLayerSmokeMixin {
             }
         }
         if (entityPos == null) return;
-        Vec3 cam = mc.gameRenderer.getMainCamera().position();
+        Vec3 cam = mc.gameRenderer.mainCamera().position();
 
         poseStack.pushPose();
         poseStack.mulPose(new Matrix4f(poseStack.last().pose()).invert());
@@ -208,24 +208,24 @@ public abstract class ItemInHandLayerSmokeMixin {
         poseStack.translate(ox, oy, oz);
 
         float faceYaw = Mth.rotLerp(e, bodyYaw, headYaw);
-        poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-faceYaw));
-        poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(pitch * e));
-        poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(
+        poseStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(-faceYaw));
+        poseStack.rotate(com.mojang.math.Axis.XP.rotationDegrees(pitch * e));
+        poseStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(
                 (float) (MOUTH_ANGLE_DEG * -sideMul) * e));
-        poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(DROOP_DEG * e));
+        poseStack.rotate(com.mojang.math.Axis.XP.rotationDegrees(DROOP_DEG * e));
 
         poseStack.scale(scale, scale, scale);
         poseStack.translate(0.0D, 0.0D, AXIS_PUSH * e);
 
         // Sprite alignment last in code = applied first to the vertices
         boolean isHolder = com.badsmokes.item.ModItems.isHolderLike(d.lastStack);
-        poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90f));
-        poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(
+        poseStack.rotate(com.mojang.math.Axis.XP.rotationDegrees(90f));
+        poseStack.rotate(com.mojang.math.Axis.ZP.rotationDegrees(
                 isHolder ? SPRITE_DEG_HOLDER
                          : isCigar ? SPRITE_DEG_CIGAR
                          : SPRITE_DEG_CIGARETTE));
         if (isCigar && CIGAR_MIRROR_ENDS) {
-            poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180f));
+            poseStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(180f));
         }
 
         ItemStackRenderState itemState = new ItemStackRenderState();

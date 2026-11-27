@@ -28,7 +28,7 @@ public class SlotMachineItem extends BlockItem {
     public static void giveKey(Player player, int id) {
         ItemStack key = new ItemStack(ModItems.MACHINE_KEY);
         key.set(ModComponents.LOCK_ID, id);
-        if (!player.getInventory().add(key)) player.drop(key, false);
+        if (!player.getInventory().add(key)) player.drop(key, false, net.minecraft.util.Prediction.SERVER_ONLY);
         player.sendOverlayMessage(Component.translatable("message.badsmokes.slot.got_key", id)
                 .withStyle(ChatFormatting.GOLD));
     }

@@ -4,7 +4,6 @@ import com.badsmokes.habit.ModAdvancements;
 import com.badsmokes.item.ModItems;
 import com.badsmokes.net.ModPackets;
 import com.badsmokes.util.ServerTasks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -55,7 +54,6 @@ import java.util.function.Supplier;
  */
 public class VendingMachineBlock extends Block {
 
-    public static final MapCodec<VendingMachineBlock> CODEC = simpleCodec(VendingMachineBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
@@ -86,8 +84,6 @@ public class VendingMachineBlock extends Block {
                 .setValue(HALF, DoubleBlockHalf.LOWER).setValue(PRODUCT, 0));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {

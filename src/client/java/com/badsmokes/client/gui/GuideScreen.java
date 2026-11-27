@@ -9,7 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 
@@ -377,13 +377,13 @@ public class GuideScreen extends Screen {
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         int key = event.key();
-        if (key == GLFW.GLFW_KEY_DOWN) {
+        if (key == InputConstants.KEY_DOWN) {
             select(Math.min(TutorialData.STEPS.size() - 1, selected + 1), true); return true;
         }
-        if (key == GLFW.GLFW_KEY_UP) {
+        if (key == InputConstants.KEY_UP) {
             select(Math.max(0, selected - 1), true); return true;
         }
-        if (key == GLFW.GLFW_KEY_SPACE) { select(firstIncomplete(), true); return true; }
+        if (key == InputConstants.KEY_SPACE) { select(firstIncomplete(), true); return true; }
         return super.keyPressed(event);
     }
 

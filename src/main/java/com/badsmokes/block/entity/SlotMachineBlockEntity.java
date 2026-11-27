@@ -86,7 +86,7 @@ public class SlotMachineBlockEntity extends BlockEntity {
         if (s.is(Items.EMERALD)) return 4;
         if (s.is(Items.DIAMOND)) return 8;
         if (s.is(Items.NETHERITE_INGOT)) return 32;
-        if (s.is(Items.COPPER_BLOCK)) return 9;
+        if (s.is(Items.COPPER_BLOCK.weathering().pick(net.minecraft.world.level.block.WeatheringCopper.WeatherState.UNAFFECTED))) return 9;
         if (s.is(Items.IRON_BLOCK)) return 18;
         if (s.is(Items.GOLD_BLOCK)) return 27;
         if (s.is(Items.EMERALD_BLOCK)) return 36;

@@ -2,7 +2,6 @@ package com.badsmokes.block;
 
 import com.badsmokes.config.BadSmokesConfig;
 import com.badsmokes.item.ModItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,7 +42,6 @@ import java.util.Map;
  */
 public class HumidorBlock extends Block {
 
-    public static final MapCodec<HumidorBlock> CODEC = simpleCodec(HumidorBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty CIGARS = IntegerProperty.create("cigars", 0, 4);
@@ -62,8 +60,6 @@ public class HumidorBlock extends Block {
                 .setValue(CIGARS, 0).setValue(AGE, 0));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {

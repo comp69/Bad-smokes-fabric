@@ -108,7 +108,7 @@ public final class HabitHud {
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.player.isSpectator()) return;
+        if (mc.player == null || mc.gui.hud.isHidden() || mc.player.isSpectator()) return;
 
         float target = wanted(mc) ? 1f : 0f;
         alpha += (target - alpha) * 0.08f;

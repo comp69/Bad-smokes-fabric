@@ -5,7 +5,7 @@ import com.badsmokes.client.net.ClientReceivers;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * Registers the "Open Guide" key (default G) + all client packages.
@@ -46,13 +46,13 @@ public final class GuideKey {
         // Registered through Fabric so they are listed (and can be rebound)
         // in Options > Controls > Key Binds, under "Bad Smokes".
         KEY = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.badsmokes.guide", GLFW.GLFW_KEY_G, category));
+                new KeyMapping("key.badsmokes.guide", InputConstants.KEY_G, category));
         PASS = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.badsmokes.pass", GLFW.GLFW_KEY_H, category));
+                new KeyMapping("key.badsmokes.pass", InputConstants.KEY_H, category));
         RING = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.badsmokes.ring", GLFW.GLFW_KEY_UNKNOWN, category));
+                new KeyMapping("key.badsmokes.ring", InputConstants.UNKNOWN.getValue(), category));
         ALT = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.badsmokes.alt", GLFW.GLFW_KEY_UNKNOWN, category));
+                new KeyMapping("key.badsmokes.alt", InputConstants.UNKNOWN.getValue(), category));
 
         // Tell the server about the modifier keys BEFORE this tick's clicks
         // are handled, so a click and the key held with it arrive in order.
@@ -74,17 +74,17 @@ public final class GuideKey {
         // Screens are managed off Minecraft directly, not via gui.
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (PASS.consumeClick()) {
-                if (mc.player == null || mc.screen != null) continue;
+                if (mc.player == null || mc.gui.screen() != null) continue;
                 int target = mc.crosshairPickEntity instanceof net.minecraft.world.entity.player.Player p
                         ? p.getId() : -1;
                 net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
                         new com.badsmokes.net.ModPackets.PassKeyPayload(target));
             }
             while (KEY.consumeClick()) {
-                if (mc.screen instanceof GuideScreen) {
-                    mc.setScreen(null);
-                } else if (mc.screen == null) {
-                    mc.setScreen(GuideScreen.create());
+                if (mc.gui.screen() instanceof GuideScreen) {
+                    mc.gui.setScreen(null);
+                } else if (mc.gui.screen() == null) {
+                    mc.gui.setScreen(GuideScreen.create());
                 }
             }
         });

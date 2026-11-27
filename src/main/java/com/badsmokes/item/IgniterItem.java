@@ -147,7 +147,7 @@ public class IgniterItem extends Item {
             if (off.isEmpty()) {
                 player.setItemInHand(InteractionHand.OFF_HAND, litStack);
             } else if (!player.getInventory().add(litStack)) {
-                player.drop(litStack, false);
+                player.drop(litStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
 
             // Cost

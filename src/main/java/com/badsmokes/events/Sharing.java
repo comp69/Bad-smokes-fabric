@@ -188,7 +188,7 @@ public final class Sharing {
         if (taker.getMainHandItem().isEmpty()) {
             taker.setItemInHand(InteractionHand.MAIN_HAND, one);
         } else if (!taker.getInventory().add(one)) {
-            taker.drop(one, false);
+            taker.drop(one, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         giver.level().playSound(null, taker.blockPosition(), SoundEvents.ITEM_PICKUP,
                 SoundSource.PLAYERS, 0.35f, 1.3f);

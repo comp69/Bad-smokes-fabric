@@ -24,6 +24,10 @@ public final class BadSmokesConfig {
     public boolean tutorialToasts = true;
     /** Show the habit (tolerance) meter next to the hotbar. */
     public boolean showHabitMeter = true;
+    /** The soft colour wash at the screen edges while High. */
+    public boolean highScreenEffects = true;
+    /** Random silly thoughts in the action bar while High. */
+    public boolean highThoughts = true;
 
     // ── Gameplay (server) ────────────────────────────────────────────────────
     /** Multiplier on how long the smoking effects last. */
@@ -66,6 +70,23 @@ public final class BadSmokesConfig {
         } catch (Exception e) {
             BadSmokes.LOGGER.warn("[Bad Smokes] could not read config/badsmokes.json, using defaults", e);
             instance = new BadSmokesConfig();
+        }
+    }
+
+    /** A fresh copy with every option at its default (for "reset"). */
+    public static BadSmokesConfig defaults() {
+        return new BadSmokesConfig();
+    }
+
+    /** Writes the current settings to config/badsmokes.json. */
+    public static void save() {
+        instance.clamp();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("badsmokes.json");
+        try (Writer w = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            gson.toJson(instance, w);
+        } catch (Exception e) {
+            BadSmokes.LOGGER.warn("[Bad Smokes] could not save config/badsmokes.json", e);
         }
     }
 

@@ -22,6 +22,12 @@
 		],
 		"client": [
 			"com.badsmokes.client.BadSmokesClient"
+		],
+		"modmenu": [
+			"com.badsmokes.client.compat.ModMenuCompat"
+		],
+		"oneconfig:config": [
+			"com.badsmokes.client.compat.OneConfigCompat"
 		]
 	},
 	"mixins": [
@@ -36,5 +42,9 @@
 		"minecraft": "~26.1.2",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*",
+		"oneconfig": "*"
 	}
 }

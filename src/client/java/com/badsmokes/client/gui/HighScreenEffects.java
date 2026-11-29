@@ -39,6 +39,7 @@ public final class HighScreenEffects {
                 nextThought = 300;
                 return;
             }
+            if (!com.badsmokes.config.BadSmokesConfig.get().highThoughts) return;
             if (--nextThought <= 0) {
                 nextThought = 500 + mc.player.getRandom().nextInt(700);
                 int i = mc.player.getRandom().nextInt(THOUGHTS);
@@ -53,7 +54,7 @@ public final class HighScreenEffects {
         if (mc.player == null || mc.options.hideGui) return;
         MobEffectInstance high = mc.player.getEffect(ModEffects.HIGH);
         float target = 0f;
-        if (high != null) {
+        if (high != null && com.badsmokes.config.BadSmokesConfig.get().highScreenEffects) {
             target = 0.55f + 0.225f * Math.min(2, high.getAmplifier());
             // fade out over the last 10 seconds
             if (!high.isInfiniteDuration()) target *= Mth.clamp(high.getDuration() / 200f, 0f, 1f);

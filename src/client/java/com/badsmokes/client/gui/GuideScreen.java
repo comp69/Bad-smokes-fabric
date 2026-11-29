@@ -98,6 +98,13 @@ public class GuideScreen extends Screen {
         dw = wx + ww - PAD - dx;
         dh = bodyH;
 
+        // settings: just under the window if there is room, else in the corner
+        int gy = wy + wh + 4 + 18 <= this.height ? wy + wh + 4 : 4;
+        int gx = wy + wh + 4 + 18 <= this.height ? wx + ww - 90 : this.width - 94;
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(
+                Component.literal("⚙ ").append(Component.translatable("config.badsmokes.title_short")),
+                b -> this.minecraft.setScreen(new SettingsScreen(this))).bounds(gx, gy, 90, 18).build());
+
         if (selected < 0) select(firstIncomplete(), false);
         clampScroll();
         scroll = scrollTarget;

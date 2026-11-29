@@ -89,9 +89,9 @@ public final class KeyFinder {
         if (s.is(ModItems.MACHINE_KEY) && s.getOrDefault(ModComponents.LOCK_ID, -1) == lockId) return true;
         if (depth >= MAX_DEPTH) return false;
         BundleContents bundle = s.get(DataComponents.BUNDLE_CONTENTS);
-        if (bundle != null && bundle.itemCopies().anyMatch(x -> inStack(x, lockId, depth + 1))) return true;
+        if (bundle != null && bundle.itemCopyStream().anyMatch(x -> inStack(x, lockId, depth + 1))) return true;
         ItemContainerContents box = s.get(DataComponents.CONTAINER);
-        return box != null && box.itemCopies().anyMatch(x -> inStack(x, lockId, depth + 1));
+        return box != null && box.nonEmptyItemCopyStream().anyMatch(x -> inStack(x, lockId, depth + 1));
     }
 
     private static void collect(Container c, Set<Integer> out, int depth) {
@@ -103,8 +103,8 @@ public final class KeyFinder {
         if (s.is(ModItems.MACHINE_KEY) && s.has(ModComponents.LOCK_ID)) out.add(s.get(ModComponents.LOCK_ID));
         if (depth >= MAX_DEPTH) return;
         BundleContents bundle = s.get(DataComponents.BUNDLE_CONTENTS);
-        if (bundle != null) bundle.itemCopies().forEach(x -> collect(x, out, depth + 1));
+        if (bundle != null) bundle.itemCopyStream().forEach(x -> collect(x, out, depth + 1));
         ItemContainerContents box = s.get(DataComponents.CONTAINER);
-        if (box != null) box.itemCopies().forEach(x -> collect(x, out, depth + 1));
+        if (box != null) box.nonEmptyItemCopyStream().forEach(x -> collect(x, out, depth + 1));
     }
 }

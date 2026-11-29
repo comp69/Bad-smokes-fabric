@@ -43,6 +43,7 @@ public class BadSmokes implements ModInitializer {
         SmokingTickHandler.register();
         WorldInteractions.register();
         com.badsmokes.util.ServerTasks.register();
+        com.badsmokes.util.KeyFinder.register();
         com.badsmokes.events.Sharing.register();
         Habit.register();
         ModVillagers.initialize();

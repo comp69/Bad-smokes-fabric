@@ -96,7 +96,14 @@ public class SlotMachineBlockEntity extends BlockEntity {
     }
 
     public int lockId() { return lockId; }
-    public void setLockId(int id) { lockId = id; setChanged(); }
+    public void setLockId(int id) {
+        lockId = id;
+        setChanged();
+        // clients need the number too: breaking is checked on both sides
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
     public int credits() { return credits; }
     public boolean spinning() { return spin >= 0; }
 
@@ -302,6 +309,22 @@ public class SlotMachineBlockEntity extends BlockEntity {
         lockId = in.getIntOr("lock_id", 0);
         credits = in.getIntOr("credits", 0);
         creditOwner = in.read("credit_owner", UUIDUtil.CODEC).orElse(null);
+    }
+
+    /**
+     * Only the key number goes to clients (not the prizes or the takings):
+     * the client needs it to let the key holder mine the machine at all.
+     */
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putInt("lock_id", lockId);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     // the key number travels with the machine item when it is broken

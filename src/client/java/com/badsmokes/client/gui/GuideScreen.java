@@ -63,6 +63,12 @@ public class GuideScreen extends Screen {
     private int hover = -1;
     private boolean dragging;
 
+    // recipe panel (bottom of the detail well)
+    private int recipePage;
+    private int rpx, rpy, rpw, rph;           // last drawn panel, for clicks
+    private ItemStack hoverStack = ItemStack.EMPTY;
+    private static final int PANEL_H = 76;
+
     public static GuideScreen create() { return new GuideScreen(); }
 
     protected GuideScreen() {
@@ -75,8 +81,9 @@ public class GuideScreen extends Screen {
 
     @Override
     protected void init() {
-        ww = Math.min(380, this.width - 24);
-        wh = Math.min(240, this.height - 24);
+        ww = Math.min(420, this.width - 24);
+        wh = Math.min(290, this.height - 24);
+        GuideRecipes.invalidate();
         wx = (this.width - ww) / 2;
         wy = (this.height - wh) / 2;
 
@@ -123,7 +130,9 @@ public class GuideScreen extends Screen {
         g.disableScissor();
         drawScrollbar(g);
 
-        drawDetail(g);
+        hoverStack = ItemStack.EMPTY;
+        drawDetail(g, mouseX, mouseY);
+        if (!hoverStack.isEmpty()) g.setTooltipForNextFrame(this.font, hoverStack, mouseX, mouseY);
 
         super.extractRenderState(g, mouseX, mouseY, delta);
     }
@@ -256,7 +265,7 @@ public class GuideScreen extends Screen {
 
     // ── Detail ───────────────────────────────────────────────────────────
 
-    private void drawDetail(GuiGraphicsExtractor g) {
+    private void drawDetail(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         if (selected < 0) return;
         TutorialData.StepDef step = TutorialData.STEPS.get(selected);
         boolean done = TutorialData.isUnlocked(step.id());
@@ -282,10 +291,22 @@ public class GuideScreen extends Screen {
 
         int ty = y + 34;
         g.fill(x, ty - 5, x + w, ty - 4, 0xFF3A3A3A);
+        textBottom = dy + dh - 10;
 
         if (locked) {
+            rpw = 0;
             wrap(g, Component.translatable("tutorial.badsmokes.locked_msg"), x, ty, w, GRAY);
             return;
+        }
+
+        // the recipe picture sits at the bottom; text stops above it
+        List<GuideRecipes.Visual> visuals = GuideRecipes.forStep(step.id());
+        textBottom = dy + dh - 10;
+        rpw = 0;
+        if (!visuals.isEmpty()) {
+            int py = dy + dh - PAD - PANEL_H;
+            textBottom = py - 12;
+            drawRecipe(g, visuals, x, py, w, mouseX, mouseY);
         }
 
         Component body = Component.translatable(key + ".line1").append(" ")
@@ -294,23 +315,133 @@ public class GuideScreen extends Screen {
 
         String tipKey = key + ".tip";
         String tip = Component.translatable(tipKey).getString();
-        if (!tip.equals(tipKey) && ty < dy + dh - 12) {
+        if (!tip.equals(tipKey) && ty < textBottom - 2) {
             String label = Component.translatable("tutorial.badsmokes.tip_label").getString() + " ";
             g.text(this.font, label, x, ty, GOLD, false);
             List<FormattedCharSequence> lines = this.font.split(FormattedText.of(tip),
                     w - this.font.width(label));
             for (FormattedCharSequence line : lines) {
-                if (ty > dy + dh - 10) break;
+                if (ty > textBottom) break;
                 g.text(this.font, line, x + this.font.width(label), ty, GRAY, false);
                 ty += 10;
             }
         }
     }
 
+    private int textBottom;
+
+    // ── Recipe pictures ──────────────────────────────────────────────────
+    // Drawn like the real crafting table: light grey panel, sunken slots,
+    // the grey arrow and the big output slot. Hover any slot for the item.
+
+    private static final int PANEL    = 0xFFC6C6C6;
+    private static final int BEV_HI   = 0xFFFFFFFF;
+    private static final int BEV_LO   = 0xFF555555;
+    private static final int SLOT_BG  = 0xFF8B8B8B;
+    private static final int SLOT_HI  = 0xFF373737;
+    private static final int LABEL    = 0xFF404040;
+    private static final int ARROW    = 0xFF8B8B8B;
+
+    private void drawRecipe(GuiGraphicsExtractor g, List<GuideRecipes.Visual> visuals, int x, int y, int w,
+                            int mouseX, int mouseY) {
+        if (recipePage >= visuals.size()) recipePage = 0;
+        GuideRecipes.Visual v = visuals.get(recipePage);
+
+        rpx = x; rpy = y; rpw = w; rph = PANEL_H;
+        // raised panel
+        g.fill(x, y, x + w, y + PANEL_H, PANEL);
+        g.fill(x, y, x + w - 1, y + 1, BEV_HI);
+        g.fill(x, y, x + 1, y + PANEL_H - 1, BEV_HI);
+        g.fill(x + 1, y + PANEL_H - 1, x + w, y + PANEL_H, BEV_LO);
+        g.fill(x + w - 1, y + 1, x + w, y + PANEL_H, BEV_LO);
+
+        Component title = v.crafting ? Component.translatable("container.crafting")
+                : v.station.getHoverName();
+        g.text(this.font, title, x + 6, y + 5, LABEL, false);
+        if (visuals.size() > 1) {
+            String page = (recipePage + 1) + "/" + visuals.size() + " \u25B6";
+            g.text(this.font, page, x + w - 6 - this.font.width(page), y + 5, LABEL, false);
+        }
+
+        if (v.crafting) {
+            int gridW = 54, arrowW = 24, resW = 26;
+            int total = gridW + 8 + arrowW + 8 + resW;
+            int gx = x + Math.max(6, (w - total) / 2);
+            int gy = y + 17;
+            for (int i = 0; i < 9; i++) {
+                int sx = gx + (i % 3) * 18, sy = gy + (i / 3) * 18;
+                slot(g, sx, sy, 18);
+                itemIn(g, GuideRecipes.pick(v.cells.get(i)), sx + 1, sy + 1, mouseX, mouseY);
+            }
+            int ax = gx + gridW + 8, ay = gy + 27 - 7;
+            arrow(g, ax, ay, arrowW);
+            int rx = ax + arrowW + 8, ry = gy + 27 - 13;
+            slot(g, rx, ry, 26);
+            itemIn(g, v.result, rx + 5, ry + 5, mouseX, mouseY);
+        } else {
+            int n = v.cells.size();
+            int inW = n * 18 + (n - 1) * 10;
+            int arrowW = 40, resW = 26;
+            int total = inW + 8 + arrowW + 8 + resW;
+            int sx = x + Math.max(6, (w - total) / 2);
+            int rowY = y + 24;
+            for (int i = 0; i < n; i++) {
+                slot(g, sx, rowY, 18);
+                itemIn(g, GuideRecipes.pick(v.cells.get(i)), sx + 1, rowY + 1, mouseX, mouseY);
+                sx += 18;
+                if (i < n - 1) {
+                    g.text(this.font, "+", sx + 2, rowY + 5, LABEL, false);
+                    sx += 10;
+                }
+            }
+            int ax = sx + 8;
+            arrow(g, ax, rowY + 2, arrowW);
+            // the station / tool sits on the arrow, like a furnace's fuel
+            int stx = ax + arrowW / 2 - 9, sty = rowY - 12;
+            slot(g, stx, sty, 18);
+            itemIn(g, v.station, stx + 1, sty + 1, mouseX, mouseY);
+            int rx = ax + arrowW + 8, ry = rowY - 4;
+            slot(g, rx, ry, 26);
+            itemIn(g, v.result, rx + 5, ry + 5, mouseX, mouseY);
+            if (v.note != null) {
+                String note = Component.translatable(v.note).getString();
+                g.centeredText(this.font, ellipsize(note, w - 10), x + w / 2, y + PANEL_H - 13, LABEL);
+            }
+        }
+    }
+
+    /** A sunken inventory slot (vanilla colours). */
+    private void slot(GuiGraphicsExtractor g, int x, int y, int size) {
+        g.fill(x, y, x + size, y + size, SLOT_BG);
+        g.fill(x, y, x + size - 1, y + 1, SLOT_HI);
+        g.fill(x, y, x + 1, y + size - 1, SLOT_HI);
+        g.fill(x + 1, y + size - 1, x + size, y + size, BEV_HI);
+        g.fill(x + size - 1, y + 1, x + size, y + size, BEV_HI);
+    }
+
+    /** The crafting table's grey arrow, stretched to the given width. */
+    private void arrow(GuiGraphicsExtractor g, int x, int y, int w) {
+        int head = 8;
+        g.fill(x, y + 5, x + w - head, y + 10, ARROW);
+        for (int i = 0; i < head; i++) {
+            g.fill(x + w - head + i, y + i, x + w - head + i + 1, y + 15 - i, ARROW);
+        }
+    }
+
+    private void itemIn(GuiGraphicsExtractor g, ItemStack stack, int x, int y, int mouseX, int mouseY) {
+        if (stack.isEmpty()) return;
+        g.fakeItem(stack, x, y);
+        g.itemDecorations(this.font, stack, x, y);
+        if (mouseX >= x - 1 && mouseX < x + 17 && mouseY >= y - 1 && mouseY < y + 17) {
+            g.fill(x, y, x + 16, y + 16, 0x80FFFFFF);
+            hoverStack = stack;
+        }
+    }
+
     /** Word-wrapped text, returns the y below the last line. */
     private int wrap(GuiGraphicsExtractor g, Component text, int x, int y, int w, int color) {
         for (FormattedCharSequence line : this.font.split(text, w)) {
-            if (y > dy + dh - 10) break;
+            if (y > textBottom) break;
             g.text(this.font, line, x, y, color, false);
             y += 10;
         }
@@ -352,6 +483,13 @@ public class GuideScreen extends Screen {
             dragTo(event.y());
             return true;
         }
+        if (rpw > 0 && event.x() >= rpx && event.x() < rpx + rpw && event.y() >= rpy && event.y() < rpy + rph) {
+            recipePage++;
+            if (this.minecraft != null && this.minecraft.player != null) {
+                this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2f, 1.3f);
+            }
+            return true;
+        }
         if (hover >= 0) { select(hover, true); return true; }
         return super.mouseClicked(event, doubleClick);
     }
@@ -390,6 +528,7 @@ public class GuideScreen extends Screen {
     private void select(int i, boolean sound) {
         if (i == selected) return;
         selected = i;
+        recipePage = 0;
         int top = i * ROW_H;
         if (lh > 0) {
             if (top < scrollTarget) scrollTarget = top;

@@ -77,6 +77,10 @@ public class ClientReceivers {
                     }
                 });
 
+        // ── Slot machine keys in our ender chest (for breaking) ───────────────
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.EnderKeysPayload.TYPE,
+                (payload, context) -> com.badsmokes.util.KeyFinder.setClientEnderKeys(payload.ids()));
+
         // ── Habit meter ───────────────────────────────────────────────────────
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.HabitPayload.TYPE,
                 (payload, context) -> com.badsmokes.client.gui.HabitHud.update(

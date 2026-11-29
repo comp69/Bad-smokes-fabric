@@ -359,7 +359,7 @@
   "container.badsmokes.slot_machine": "Slot Machine - prizes (top) / takings (bottom row)",
   "tooltip.badsmokes.lock_id": "Key #%s",
   "tooltip.badsmokes.slot_machine": "Crafting it gives you its key.\nKey: lock / unlock it to stock prizes and take the takings.\nPlayers pay copper, iron, gold, emerald, diamond or netherite to spin.",
-  "tooltip.badsmokes.machine_key": "Right-click its slot machine to unlock (and open) or lock it.\nOnly a key holder can break the machine.",
+  "tooltip.badsmokes.machine_key": "Right-click its slot machine to unlock (and open) or lock it.\nWhile you have this key (inventory, bundle, shulker box or ender chest) you can break the machine.",
   "message.badsmokes.slot.got_key": "You got the Machine Key #%s - keep it safe!",
   "message.badsmokes.slot.wrong_key": "This key doesn't fit this machine",
   "message.badsmokes.slot.closed": "Closed for restocking - the owner has it unlocked",
@@ -380,5 +380,15 @@
   "tutorial.badsmokes.step.slots.title": "House Always Wins",
   "tutorial.badsmokes.step.slots.line1": "Slot Machine: gold, glass, redstone, a diamond, iron. You get its key.",
   "tutorial.badsmokes.step.slots.line2": "Key: unlock it, stock the top rows with prizes, lock it again.",
-  "tutorial.badsmokes.step.slots.tip": "Players pay ingots or gems to spin. Collect the takings from the bottom row."
+  "tutorial.badsmokes.step.slots.tip": "Players pay ingots or gems to spin. Collect the takings from the bottom row.",
+  "tutorial.badsmokes.station.plant": "Plant on farmland, harvest when fully grown",
+  "tutorial.badsmokes.station.rack": "Hang it on a Drying Rack and wait",
+  "tutorial.badsmokes.station.rack_fire": "Drying Rack with a lit campfire below",
+  "tutorial.badsmokes.station.table": "Place in order, then right-click empty-handed 3 times",
+  "tutorial.badsmokes.station.light": "Lighter or matches in main hand, smoke in off hand",
+  "tutorial.badsmokes.station.humidor": "Store it in a Humidor and let it age",
+  "tutorial.badsmokes.station.pipe": "Pipe in hand, tobacco in the other hand",
+  "tutorial.badsmokes.station.cutter": "Cutter in main hand, cigar in off hand",
+  "tutorial.badsmokes.station.grinder": "Grinder in main hand, dried bud in off hand",
+  "message.badsmokes.slot.need_key_to_break": "You need this machine's key to break it (in your inventory, a bundle, a shulker box or your ender chest)"
 }

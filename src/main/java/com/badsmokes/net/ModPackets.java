@@ -194,7 +194,26 @@ public class ModPackets {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Server -> owning client: slot machine key numbers in their ender chest. */
+    public record EnderKeysPayload(java.util.List<Integer> ids) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<EnderKeysPayload> TYPE =
+                new CustomPacketPayload.Type<>(
+                        Identifier.fromNamespaceAndPath(BadSmokes.MOD_ID, "ender_keys"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, EnderKeysPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), EnderKeysPayload::ids,
+                        EnderKeysPayload::new);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static void sendEnderKeys(ServerPlayer sp, java.util.Collection<Integer> ids) {
+        ServerPlayNetworking.send(sp, new EnderKeysPayload(new java.util.ArrayList<>(ids)));
+    }
+
     public static void initialize() {
+        PayloadTypeRegistry.clientboundPlay().register(
+                EnderKeysPayload.TYPE, EnderKeysPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(
                 KeyStatePayload.TYPE, KeyStatePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(KeyStatePayload.TYPE,

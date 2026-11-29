@@ -146,14 +146,29 @@ public class SlotMachineBlock extends BaseEntityBlock {
         return fits(p.getMainHandItem(), be) || fits(p.getOffhandItem(), be);
     }
 
-    /** Only someone holding the key can break it (prizes + takings inside). */
+    /**
+     * Only someone who HAS the key can break it (prizes + takings inside):
+     * anywhere in their inventory, in a bundle or shulker box in it, or in
+     * their ender chest (KeyFinder).
+     */
     @Override
     protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof SlotMachineBlockEntity be && !player.isCreative()
-                && !holdsKey(player, be)) {
+                && !com.badsmokes.util.KeyFinder.hasKey(player, be.lockId())) {
             return 0f;
         }
         return super.getDestroyProgress(state, player, level, pos);
+    }
+
+    /** Hitting it without the key anywhere on you: say why it will not break. */
+    @Override
+    protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+        if (!level.isClientSide() && !player.isCreative()
+                && level.getBlockEntity(pos) instanceof SlotMachineBlockEntity be
+                && !com.badsmokes.util.KeyFinder.hasKey(player, be.lockId())) {
+            BlockHelp.hint(player, "slot.need_key_to_break");
+        }
+        super.attack(state, level, pos, player);
     }
 
     // ── use ──────────────────────────────────────────────────────────────────

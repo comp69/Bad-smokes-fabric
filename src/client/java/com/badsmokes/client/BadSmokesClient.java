@@ -60,6 +60,7 @@ public class BadSmokesClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             SmokingAnimState.clear();
             com.badsmokes.client.gui.HabitHud.reset();
+            com.badsmokes.util.KeyFinder.clearClient();
         });
 
         // Tooltips
